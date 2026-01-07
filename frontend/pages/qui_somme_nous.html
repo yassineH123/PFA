@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Qui sommes-nous - Covoiturage Maroc</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: var(--blablacar-gray-50);
+    }
+    
+    .info-hero {
+      background: linear-gradient(135deg, var(--blablacar-blue), var(--blablacar-green));
+      color: var(--white);
+      padding: 80px 0;
+      text-align: center;
+    }
+    
+    .info-hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+    
+    .info-hero p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+    
+    .content-wrapper {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: 60px;
+      margin: 60px auto;
+      box-shadow: var(--shadow-lg);
+      max-width: 1200px;
+    }
+    
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--blablacar-dark);
+      margin-bottom: 40px;
+      text-align: center;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+    
+    .feature-box {
+      background: var(--blablacar-gray-50);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      text-align: center;
+      transition: all var(--transition-normal);
+      border: 2px solid transparent;
+    }
+    
+    .feature-box:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--blablacar-blue);
+    }
+    
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--blablacar-blue), var(--blablacar-green));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 2.5rem;
+    }
+    
+    .feature-heading {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blablacar-dark);
+      margin-bottom: 16px;
+    }
+    
+    .feature-text {
+      color: var(--blablacar-gray-600);
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+    
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+    
+    .value-card {
+      background: linear-gradient(135deg, var(--blablacar-blue-light), var(--blablacar-gray-50));
+      padding: 32px 24px;
+      border-radius: var(--radius-xl);
+      text-align: center;
+      transition: all var(--transition-normal);
+    }
+    
+    .value-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .value-card h4 {
+      font-size: 1.3rem;
+      color: var(--blablacar-blue);
+      margin-bottom: 12px;
+    }
+    
+    .value-card p {
+      color: var(--blablacar-gray-700);
+      margin: 0;
+    }
+    
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--blablacar-blue);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      transition: all var(--transition-normal);
+      margin-top: 40px;
+    }
+    
+    .back-button:hover {
+      background: var(--blablacar-blue-dark);
+      transform: translateX(-4px);
+    }
+    
+    @media (max-width: 768px) {
+      .content-wrapper {
+        padding: 32px 24px;
+        margin: 32px 16px;
+      }
+      
+      .info-hero h1 {
+        font-size: 2rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="blablacar-header" id="mainHeader">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-car"></i>
+          </div>
+          <span class="logo-text">Covoiturage<span class="logo-highlight">Maroc</span></span>
+        </a>
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Accueil</span>
+          </a>
+          <a href="search.html" class="nav-link">
+            <i class="fas fa-search"></i>
+            <span>Rechercher</span>
+          </a>
+          <a href="qui_somme_nous.html" class="nav-link">
+            <i class="fas fa-info-circle"></i>
+            <span>Qui sommes-nous</span>
+          </a>
+          <a href="contact.html" class="nav-link">
+            <i class="fas fa-envelope"></i>
+            <span>Contact</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="info-hero">
+    <div class="container">
+      <h1>Qui sommes-nous ?</h1>
+      <p>Découvrez l'histoire, la mission et les valeurs de Covoiturage Maroc</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="content-wrapper">
+      <h2 class="section-title">Notre Histoire & Mission</h2>
+      
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <h3 class="feature-heading">Notre Mission</h3>
+          <p class="feature-text">Rendre les déplacements plus économiques, écologiques et sociaux en facilitant le covoiturage pour tous les jours au Maroc.</p>
+        </div>
+        
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3 class="feature-heading">Notre Histoire</h3>
+          <p class="feature-text">Fondé en 2024, nous avons déjà facilité plus de 100 000 trajets et réuni une communauté de 50 000 utilisateurs au Maroc.</p>
+        </div>
+        
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h3 class="feature-heading">Notre Impact</h3>
+          <p class="feature-text">Plus de 500 tonnes de CO₂ économisées grâce au partage des trajets entre nos utilisateurs marocains.</p>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 60px;">
+        <h3 style="font-size: 2rem; color: var(--blablacar-dark); margin-bottom: 40px;">Nos Valeurs Fondamentales</h3>
+        <div class="values-grid">
+          <div class="value-card">
+            <h4><i class="fas fa-handshake"></i> Partage</h4>
+            <p>Créer du lien entre les personnes et favoriser les rencontres</p>
+          </div>
+          <div class="value-card">
+            <h4><i class="fas fa-globe"></i> Écologie</h4>
+            <p>Réduire notre empreinte carbone et protéger l'environnement</p>
+          </div>
+          <div class="value-card">
+            <h4><i class="fas fa-shield-alt"></i> Sécurité</h4>
+            <p>Garantir des trajets en toute confiance et sécurité</p>
+          </div>
+          <div class="value-card">
+            <h4><i class="fas fa-lightbulb"></i> Innovation</h4>
+            <p>Améliorer continuellement notre service et notre technologie</p>
+          </div>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 60px;">
+        <a href="index.html" class="back-button">
+          <i class="fas fa-arrow-left"></i>
+          Retour à l'accueil
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="blablacar-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-car"></i>
+            <span>Covoiturage<span>Maroc</span></span>
+          </div>
+          <p class="footer-description">
+            Leader du covoiturage au Maroc, nous connectons des milliers de voyageurs chaque jour.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html"><i class="fas fa-home"></i> Accueil</a></li>
+            <li><a href="qui_somme_nous.html"><i class="fas fa-info-circle"></i> Qui sommes-nous</a></li>
+            <li><a href="confiance-securite.html"><i class="fas fa-shield-alt"></i> Confiance & Sécurité</a></li>
+            <li><a href="aide.html"><i class="fas fa-question-circle"></i> Centre d'aide</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:yassinehyn52202@gmail.com"><i class="fas fa-envelope"></i> yassinehyn52202@gmail.com</a></li>
+            <li><a href="https://wa.me/212669695431" target="_blank"><i class="fab fa-whatsapp"></i> +212 669 695 431</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Covoiturage Maroc. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/navigation.js"></script>
+</body>
+</html>

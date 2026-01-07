@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposer un trajet - Covoiturage Maroc</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1><i class="fas fa-car-side"></i> Covoiturage Maroc</h1>
+      <nav><span style="color:white;">Chargement...</span></nav>
+    </div>
+  </header>
+
+  <div class="container" style="margin-top: 80px;">
+    <div class="card">
+      <h2 class="text-center"><i class="fas fa-plus-circle" style="color:#4facfe;"></i> Proposer un trajet</h2>
+      <form id="publishForm">
+        <div class="form-group">
+          <label><i class="fas fa-map-marker-alt"></i> Départ</label>
+          <input type="text" id="departure" required placeholder="Ex: Rabat">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-map-marker-alt"></i> Arrivée</label>
+          <input type="text" id="arrival" required placeholder="Ex: Casablanca">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-calendar"></i> Date</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-clock"></i> Heure</label>
+          <input type="time" id="hour" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-chair"></i> Places disponibles</label>
+          <input type="number" id="seats" min="1" max="8" value="4" required>
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-tag"></i> Prix par place (MAD)</label>
+          <input type="number" id="price" min="5" required placeholder="Ex: 100">
+        </div>
+        <div class="form-group">
+          <label><i class="fas fa-info-circle"></i> Restrictions (facultatif)</label>
+          <textarea id="restrictions" rows="3" placeholder="Ex: non-fumeur, bagages limités..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-success" style="width:100%; padding:16px; font-size:1.1rem;">
+          <i class="fas fa-paper-plane"></i> Publier le trajet
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+  <script type="module" src="../js/api.js"></script>
+  <script type="module" src="../js/utils.js"></script>
+  <script type="module" src="../js/navigation.js"></script>
+  <script type="module" src="../js/auth-guard.js"></script>
+
+  <script type="module">
+    document.getElementById('publishForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ride = {
+        departure: document.getElementById('departure').value.trim(),
+        arrival: document.getElementById('arrival').value.trim(),
+        date: document.getElementById('date').value,
+        hour: document.getElementById('hour').value,
+        seats: parseInt(document.getElementById('seats').value),
+        price: parseFloat(document.getElementById('price').value),
+        restrictions: document.getElementById('restrictions').value.trim()
+      };
+
+      const btn = e.target.querySelector('button');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="loader"></span> Publication...';
+
+      try {
+        await apiFetch('/rides', { method: 'POST', body: JSON.stringify(ride) });
+        showAlert('Trajet publié avec succès !', 'success');
+        e.target.reset();
+      } catch (err) {
+        showAlert(err.message || 'Erreur lors de la publication');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Publier le trajet';
+      }
+    });
+  </script>
+</body>
+</html>

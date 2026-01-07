@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S'inscrire - Covoiturage Maroc</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/auth.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .auth-wrapper {
+      width: 100%;
+      max-width: 520px;
+    }
+    
+    .auth-card {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .auth-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--blablacar-blue), var(--blablacar-green));
+    }
+    
+    .auth-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .auth-logo {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--blablacar-blue), var(--blablacar-green));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      box-shadow: var(--shadow-blue);
+    }
+    
+    .auth-logo i {
+      font-size: 2.5rem;
+      color: var(--white);
+    }
+    
+    .auth-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blablacar-dark);
+      margin-bottom: 8px;
+    }
+    
+    .auth-subtitle {
+      color: var(--blablacar-gray-600);
+      font-size: 1rem;
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+    }
+    
+    .form-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--blablacar-gray-800);
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    
+    .form-label i {
+      color: var(--blablacar-blue);
+    }
+    
+    .form-control {
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid var(--blablacar-gray-300);
+      border-radius: var(--radius-lg);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: all var(--transition-normal);
+      background: var(--white);
+    }
+    
+    .form-control:focus {
+      outline: none;
+      border-color: var(--blablacar-blue);
+      box-shadow: 0 0 0 4px rgba(0, 175, 245, 0.1);
+    }
+    
+    .form-control.error {
+      border-color: #e74c3c;
+    }
+    
+    .form-control.valid {
+      border-color: var(--blablacar-green);
+    }
+    
+    .password-requirements {
+      background: var(--blablacar-gray-50);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    
+    .password-requirements h4 {
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      color: var(--blablacar-gray-800);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .requirement {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      color: var(--blablacar-gray-600);
+    }
+    
+    .requirement i {
+      width: 18px;
+      text-align: center;
+    }
+    
+    .requirement.valid {
+      color: var(--blablacar-green);
+    }
+    
+    .requirement.invalid {
+      color: var(--blablacar-gray-500);
+    }
+    
+    .requirement.valid i {
+      color: var(--blablacar-green);
+    }
+    
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--blablacar-blue), var(--blablacar-green));
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all var(--transition-normal);
+      margin-top: 8px;
+      box-shadow: var(--shadow-blue);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .submit-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+    
+    .submit-btn:hover::before {
+      left: 100%;
+    }
+    
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 175, 245, 0.4);
+    }
+    
+    .submit-btn:disabled {
+      background: var(--blablacar-gray-400);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+    
+    .auth-links {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--blablacar-gray-200);
+    }
+    
+    .auth-links p {
+      color: var(--blablacar-gray-600);
+      margin-bottom: 12px;
+    }
+    
+    .auth-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blablacar-blue);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all var(--transition-normal);
+    }
+    
+    .auth-link:hover {
+      color: var(--blablacar-blue-dark);
+      transform: translateX(4px);
+    }
+    
+    .alert {
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      margin-bottom: 24px;
+      font-weight: 500;
+      animation: slideDown 0.3s ease;
+    }
+    
+    .alert-success {
+      background: #E8F5E9;
+      border: 1px solid #00B894;
+      color: #006652;
+    }
+    
+    .alert-danger {
+      background: #FFEBEE;
+      border: 1px solid #E74C3C;
+      color: #A82316;
+    }
+    
+    .alert-warning {
+      background: #FFF3CD;
+      border: 1px solid #FFC107;
+      color: #856404;
+    }
+    
+    #otpSection {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .otp-container {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0;
+    }
+    
+    .otp-input {
+      width: 55px;
+      height: 65px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      border: 2px solid var(--blablacar-gray-300);
+      border-radius: var(--radius-lg);
+      transition: all var(--transition-normal);
+    }
+    
+    .otp-input:focus {
+      border-color: var(--blablacar-blue);
+      box-shadow: 0 0 0 4px rgba(0, 175, 245, 0.1);
+      outline: none;
+    }
+    
+    .loader {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .back-home {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      transition: all var(--transition-normal);
+    }
+    
+    .back-home:hover {
+      transform: translateX(-4px);
+    }
+    
+    @media (max-width: 768px) {
+      .auth-card {
+        padding: 32px 24px;
+      }
+      
+      .auth-title {
+        font-size: 1.75rem;
+      }
+      
+      .auth-logo {
+        width: 70px;
+        height: 70px;
+      }
+      
+      .auth-logo i {
+        font-size: 2rem;
+      }
+      
+      .otp-input {
+        width: 45px;
+        height: 55px;
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-home">
+    <i class="fas fa-arrow-left"></i>
+    <span>Retour à l'accueil</span>
+  </a>
+  
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <div class="auth-logo">
+          <i class="fas fa-user-plus"></i>
+        </div>
+        <h1 class="auth-title">Créer un compte</h1>
+        <p class="auth-subtitle">Rejoignez la communauté et commencez à covoiturer</p>
+      </div>
+      
+      <div id="alertContainer"></div>
+      
+      <form id="signupForm">
+        <div class="form-group">
+          <label for="name" class="form-label">
+            <i class="fas fa-user"></i>
+            Nom complet
+          </label>
+          <input 
+            type="text" 
+            id="name" 
+            class="form-control"
+            placeholder="Votre nom et prénom" 
+            required
+            autocomplete="name"
+          >
+        </div>
+        
+        <div class="form-group">
+          <label for="identifier" class="form-label">
+            <i class="fas fa-envelope"></i>
+            Email ou Téléphone
+          </label>
+          <input 
+            type="text" 
+            id="identifier" 
+            class="form-control"
+            placeholder="ex: +212600000000 ou email@ex.com" 
+            required
+            autocomplete="username"
+          >
+          <small style="color: var(--blablacar-gray-500); display: block; margin-top: 6px; font-size: 0.85rem;">
+            Format accepté: email ou numéro marocain (+212...)
+          </small>
+        </div>
+        
+        <div class="form-group">
+          <label for="password" class="form-label">
+            <i class="fas fa-lock"></i>
+            Mot de passe
+          </label>
+          <input 
+            type="password" 
+            id="password" 
+            class="form-control"
+            placeholder="Créez un mot de passe sécurisé" 
+            required
+            autocomplete="new-password"
+          >
+          <div class="password-requirements" id="passwordRequirements">
+            <h4><i class="fas fa-shield-alt"></i> Exigences du mot de passe :</h4>
+            <div class="requirement" id="req-length">
+              <i class="fas fa-circle"></i>
+              <span>Au moins 6 caractères</span>
+            </div>
+            <div class="requirement" id="req-uppercase">
+              <i class="fas fa-circle"></i>
+              <span>Une majuscule</span>
+            </div>
+            <div class="requirement" id="req-number">
+              <i class="fas fa-circle"></i>
+              <span>Un chiffre</span>
+            </div>
+            <div class="requirement" id="req-special">
+              <i class="fas fa-circle"></i>
+              <span>Un caractère spécial (!@#$%^&*)</span>
+            </div>
+          </div>
+        </div>
+        
+        <button type="submit" class="submit-btn" id="signupSubmitBtn" disabled>
+          <i class="fas fa-arrow-right"></i>
+          Créer mon compte
+        </button>
+      </form>
+      
+      <!-- Section OTP -->
+      <div id="otpSection">
+        <div class="auth-header" style="margin-bottom: 24px;">
+          <h3 style="font-size: 1.5rem; color: var(--blablacar-gray-900); margin-bottom: 8px;">
+            <i class="fas fa-shield-alt"></i> Vérification
+          </h3>
+          <p class="auth-subtitle" style="font-size: 0.95rem;">
+            Un code à 6 chiffres a été envoyé par SMS ou email
+          </p>
+        </div>
+        
+        <form id="otpForm">
+          <div class="otp-container">
+            <input type="text" class="otp-input" maxlength="1" data-index="1" pattern="[0-9]">
+            <input type="text" class="otp-input" maxlength="1" data-index="2" pattern="[0-9]">
+            <input type="text" class="otp-input" maxlength="1" data-index="3" pattern="[0-9]">
+            <input type="text" class="otp-input" maxlength="1" data-index="4" pattern="[0-9]">
+            <input type="text" class="otp-input" maxlength="1" data-index="5" pattern="[0-9]">
+            <input type="text" class="otp-input" maxlength="1" data-index="6" pattern="[0-9]">
+          </div>
+          
+          <button type="submit" class="submit-btn" id="otpSubmitBtn">
+            <i class="fas fa-check"></i>
+            Valider le code
+          </button>
+          
+          <p style="text-align: center; margin-top: 16px; color: var(--blablacar-gray-600);">
+            Vous n'avez pas reçu de code ?
+            <a href="#" id="resendOTP" style="color: var(--blablacar-blue); font-weight: 600;">
+              Renvoyer
+            </a>
+          </p>
+        </form>
+      </div>
+      
+      <div class="auth-links">
+        <p>Déjà membre ?</p>
+        <a href="login.html" class="auth-link">
+          <i class="fas fa-sign-in-alt"></i>
+          Se connecter
+        </a>
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    let tempSignupData = {};
+    
+    function showAlert(message, type = 'danger') {
+      const container = document.getElementById('alertContainer');
+      const oldAlerts = container.querySelectorAll('.alert');
+      oldAlerts.forEach(alert => alert.remove());
+      
+      const alertDiv = document.createElement('div');
+      alertDiv.className = `alert alert-${type}`;
+      alertDiv.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'exclamation-circle'}"></i> ${message}`;
+      
+      container.appendChild(alertDiv);
+      
+      setTimeout(() => {
+        if (alertDiv.parentNode) {
+          alertDiv.style.opacity = '0';
+          alertDiv.style.transition = 'opacity 0.3s';
+          setTimeout(() => alertDiv.remove(), 300);
+        }
+      }, 8000);
+    }
+    
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+    
+    function validateMoroccanPhone(phone) {
+      return /^\+212[67]\d{8}$/.test(phone);
+    }
+    
+    function validatePassword(password) {
+      const requirements = {
+        length: password.length >= 6,
+        uppercase: /[A-Z]/.test(password),
+        number: /[0-9]/.test(password),
+        special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+      };
+      
+      // Update UI
+      document.getElementById('req-length').className = `requirement ${requirements.length ? 'valid' : 'invalid'}`;
+      document.getElementById('req-length').querySelector('i').className = requirements.length ? 'fas fa-check-circle' : 'fas fa-circle';
+      
+      document.getElementById('req-uppercase').className = `requirement ${requirements.uppercase ? 'valid' : 'invalid'}`;
+      document.getElementById('req-uppercase').querySelector('i').className = requirements.uppercase ? 'fas fa-check-circle' : 'fas fa-circle';
+      
+      document.getElementById('req-number').className = `requirement ${requirements.number ? 'valid' : 'invalid'}`;
+      document.getElementById('req-number').querySelector('i').className = requirements.number ? 'fas fa-check-circle' : 'fas fa-circle';
+      
+      document.getElementById('req-special').className = `requirement ${requirements.special ? 'valid' : 'invalid'}`;
+      document.getElementById('req-special').querySelector('i').className = requirements.special ? 'fas fa-check-circle' : 'fas fa-circle';
+      
+      // Update input style
+      const passwordInput = document.getElementById('password');
+      if (Object.values(requirements).every(r => r)) {
+        passwordInput.classList.remove('error');
+        passwordInput.classList.add('valid');
+        document.getElementById('signupSubmitBtn').disabled = false;
+      } else {
+        passwordInput.classList.remove('valid');
+        passwordInput.classList.add('error');
+        document.getElementById('signupSubmitBtn').disabled = true;
+      }
+      
+      return Object.values(requirements).every(r => r);
+    }
+    
+    // Password validation on input
+    document.getElementById('password').addEventListener('input', function(e) {
+      validatePassword(e.target.value);
+    });
+    
+    // Signup form
+    document.getElementById('signupForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value.trim();
+      const identifier = document.getElementById('identifier').value.trim();
+      const password = document.getElementById('password').value;
+      const submitBtn = document.getElementById('signupSubmitBtn');
+      
+      // Validation
+      if (!name || !identifier || !password) {
+        showAlert('Veuillez remplir tous les champs', 'danger');
+        return;
+      }
+      
+      if (!validatePassword(password)) {
+        showAlert('Le mot de passe doit contenir une majuscule, un chiffre, un caractère spécial et au moins 6 caractères.', 'danger');
+        return;
+      }
+      
+      if (!validateEmail(identifier) && !validateMoroccanPhone(identifier)) {
+        showAlert('Veuillez entrer un email valide ou un numéro marocain (+212...)', 'danger');
+        return;
+      }
+      
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="loader"></span> Envoi en cours...';
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/auth/signup', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ name, identifier, password })
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+          throw new Error(data.message || 'Erreur d\'inscription');
+        }
+        
+        let alertMessage = '✅ Code OTP envoyé avec succès !';
+        if (data.data && data.data.otp) {
+          alertMessage += `<br><br><strong style="font-size: 1.1em; color: #00AFF5;">🔐 Code OTP : ${data.data.otp}</strong><br><small style="color: #666;">(En développement, le code est affiché ici)</small>`;
+        } else {
+          alertMessage += ' Vérifiez vos messages (SMS/Email).';
+        }
+        
+        showAlert(alertMessage, 'success');
+        
+        tempSignupData = { name, identifier, password };
+        if (data.data && data.data.otp) {
+          tempSignupData.otp = data.data.otp;
+        }
+        
+        document.getElementById('signupForm').style.display = 'none';
+        document.getElementById('otpSection').style.display = 'block';
+        
+        setTimeout(() => {
+          document.querySelector('.otp-input[data-index="1"]').focus();
+        }, 100);
+        
+      } catch (error) {
+        console.error('Erreur:', error);
+        let message = error.message;
+        if (error.message.includes('Failed to fetch')) {
+          message = 'Serveur inaccessible. Vérifiez que le backend est lancé (port 5000)';
+        }
+        showAlert(message, 'danger');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    });
+    
+    // OTP inputs management
+    document.querySelectorAll('.otp-input').forEach(input => {
+      input.addEventListener('input', (e) => {
+        const index = parseInt(e.target.dataset.index);
+        const value = e.target.value.replace(/[^0-9]/g, '');
+        e.target.value = value;
+        
+        if (value.length === 1 && index < 6) {
+          document.querySelector(`.otp-input[data-index="${index + 1}"]`).focus();
+        }
+      });
+      
+      input.addEventListener('keydown', (e) => {
+        const index = parseInt(e.target.dataset.index);
+        if (e.key === 'Backspace' && e.target.value === '' && index > 1) {
+          document.querySelector(`.otp-input[data-index="${index - 1}"]`).focus();
+        }
+        if (e.key === 'ArrowLeft' && index > 1) {
+          document.querySelector(`.otp-input[data-index="${index - 1}"]`).focus();
+        }
+        if (e.key === 'ArrowRight' && index < 6) {
+          document.querySelector(`.otp-input[data-index="${index + 1}"]`).focus();
+        }
+      });
+    });
+    
+    // OTP verification
+    document.getElementById('otpForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const otpDigits = Array.from(document.querySelectorAll('.otp-input'))
+        .map(input => input.value)
+        .join('');
+      
+      if (otpDigits.length !== 6) {
+        showAlert('Veuillez entrer les 6 chiffres du code', 'danger');
+        return;
+      }
+      
+      const submitBtn = document.getElementById('otpSubmitBtn');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="loader"></span> Vérification...';
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/auth/verify-otp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            ...tempSignupData,
+            otp: otpDigits
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) {
+          throw new Error(data.message || 'Code OTP incorrect');
+        }
+        
+        showAlert('✅ Compte créé avec succès ! Bienvenue !', 'success');
+        
+        localStorage.setItem('token', data.data.token);
+        localStorage.setItem('user', JSON.stringify(data.data.user || {}));
+        
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 1500);
+        
+      } catch (error) {
+        console.error('Erreur OTP:', error);
+        showAlert(error.message, 'danger');
+        document.querySelectorAll('.otp-input').forEach(input => {
+          input.value = '';
+        });
+        document.querySelector('.otp-input[data-index="1"]').focus();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+      }
+    });
+    
+    // Resend OTP
+    document.getElementById('resendOTP').addEventListener('click', async function(e) {
+      e.preventDefault();
+      
+      if (!tempSignupData.identifier) {
+        showAlert('Impossible de renvoyer le code', 'danger');
+        return;
+      }
+      
+      const resendLink = this;
+      const originalText = resendLink.innerHTML;
+      resendLink.innerHTML = '<span class="loader"></span>';
+      resendLink.style.pointerEvents = 'none';
+      
+      try {
+        const response = await fetch('http://localhost:5000/api/auth/resend-otp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ identifier: tempSignupData.identifier })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          let alertMessage = '✅ Nouveau code OTP envoyé !';
+          if (data.data && data.data.otp) {
+            alertMessage += `<br><br><strong style="font-size: 1.1em; color: #00AFF5;">🔐 Nouveau code : ${data.data.otp}</strong>`;
+            tempSignupData.otp = data.data.otp;
+          }
+          showAlert(alertMessage, 'success');
+        } else {
+          throw new Error(data.message || 'Erreur lors de l\'envoi');
+        }
+      } catch (error) {
+        showAlert(error.message, 'danger');
+      } finally {
+        resendLink.innerHTML = originalText;
+        resendLink.style.pointerEvents = 'auto';
+      }
+    });
+    
+    // Test backend
+    window.addEventListener('load', () => {
+      fetch('http://localhost:5000')
+        .then(res => console.log(`✅ Backend accessible (${res.status})`))
+        .catch(err => console.error('❌ Backend inaccessible:', err.message));
+    });
+  </script>
+</body>
+</html>

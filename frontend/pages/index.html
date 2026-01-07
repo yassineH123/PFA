@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Covoiturage Maroc - Voyagez intelligent, économisez ensemble</title>
+  <meta name="description" content="Plateforme de covoiturage premium au Maroc. Voyagez malin, faites des économies et réduisez votre empreinte carbone.">
+  <meta name="keywords" content="covoiturage, Maroc, voyage, économie, écologie, transport, partage">
+  
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Covoiturage Maroc - La plateforme de covoiturage premium">
+  <meta property="og:description" content="Rejoignez la plus grande communauté de covoiturage au Maroc. Voyagez malin, faites des rencontres et économisez jusqu'à 75% sur vos trajets.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&h=630&q=80">
+  <meta property="og:url" content="https://covoituragemaroc.ma">
+  <meta property="og:type" content="website">
+</head>
+<body>
+  <!-- HEADER PREMIUM -->
+  <header class="blablacar-header" id="mainHeader">
+    <div class="container">
+      <div class="header-content">
+        <!-- Logo premium -->
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-car"></i>
+          </div>
+          <span class="logo-text">Covoiturage<span class="logo-highlight">Maroc</span></span>
+        </a>
+
+        <!-- Navigation principale -->
+        <nav class="main-nav">
+          <a href="search.html" class="nav-link">
+            <i class="fas fa-search"></i>
+            <span>Rechercher</span>
+          </a>
+          <a href="publish.html" class="nav-link">
+            <i class="fas fa-plus-circle"></i>
+            <span>Publier</span>
+          </a>
+          <a href="bookings.html" class="nav-link">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Mes trajets</span>
+          </a>
+          <a href="aide.html" class="nav-link">
+            <i class="fas fa-question-circle"></i>
+            <span>Aide</span>
+          </a>
+          
+          <!-- Section authentification dynamique -->
+          <div id="authSection">
+            <!-- Rempli par JavaScript -->
+          </div>
+        </nav>
+
+        <!-- Bouton menu mobile -->
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu mobile">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION PREMIUM -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">L'art du voyage partagé<br>rencontre l'intelligence économique</h1>
+        
+        <!-- Formulaire de recherche premium -->
+        <div class="search-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-map-marker-alt"></i> Départ</label>
+              <div class="city-select-wrapper">
+                <input type="text" placeholder="Cliquez pour choisir une ville" id="departureInput" readonly>
+                <i class="fas fa-chevron-down city-select-icon"></i>
+                <div class="city-dropdown" id="departureDropdown">
+                  <div class="city-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Rechercher une ville..." id="departureSearch">
+                  </div>
+                  <div class="city-list" id="departureCityList"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label><i class="fas fa-map-marker-alt"></i> Destination</label>
+              <div class="city-select-wrapper">
+                <input type="text" placeholder="Cliquez pour choisir une ville" id="arrivalInput" readonly>
+                <i class="fas fa-chevron-down city-select-icon"></i>
+                <div class="city-dropdown" id="arrivalDropdown">
+                  <div class="city-search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Rechercher une ville..." id="arrivalSearch">
+                  </div>
+                  <div class="city-list" id="arrivalCityList"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label><i class="fas fa-calendar"></i> Date</label>
+              <input type="date" id="dateInput" min="">
+            </div>
+            
+            <div class="form-group">
+              <label><i class="fas fa-users"></i> Passagers</label>
+              <div class="passenger-select" id="passengerSelect">
+                <span>1 passager</span>
+                <i class="fas fa-chevron-down"></i>
+                <div class="passenger-dropdown">
+                  <button type="button" data-value="1">1 passager</button>
+                  <button type="button" data-value="2">2 passagers</button>
+                  <button type="button" data-value="3">3 passagers</button>
+                  <button type="button" data-value="4">4 passagers</button>
+                </div>
+              </div>
+            </div>
+            
+            <button class="search-btn" onclick="performSearch()">
+              <i class="fas fa-search"></i>
+              Rechercher un trajet
+            </button>
+          </div>
+          
+          <div class="form-options">
+            <label class="checkbox-option">
+              <input type="checkbox" id="flexibleDates">
+              <span>Dates flexibles (±3 jours)</span>
+            </label>
+            <label class="checkbox-option">
+              <input type="checkbox" id="instantBooking">
+              <span>Réservation instantanée</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Statistiques en temps réel -->
+        <div class="live-stats">
+          <div class="stat-item">
+            <i class="fas fa-users"></i>
+            <span><strong id="activeUsers">15,842</strong> voyageurs actifs</span>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-car"></i>
+            <span><strong id="activeRides">2,356</strong> trajets disponibles</span>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-leaf"></i>
+            <span><strong id="co2Saved">124.5</strong> tonnes de CO₂ économisées</span>
+          </div>
+        </div>
+
+        <!-- Options de transport premium -->
+        <div class="transport-options">
+          <h2>Choisissez votre mode de déplacement</h2>
+          <div class="options-grid">
+            <div class="option-card active" data-transport="covoiturage">
+              <div class="option-icon">
+                <i class="fas fa-car"></i>
+              </div>
+              <h3>Covoiturage</h3>
+              <p>Partagez vos trajets et économisez jusqu'à 75%</p>
+              <div class="option-badge">Le plus populaire</div>
+            </div>
+            
+            <div class="option-card" data-transport="bus">
+              <div class="option-icon">
+                <i class="fas fa-bus"></i>
+              </div>
+              <h3>Bus premium</h3>
+              <p>Confort garanti avec Wi-Fi et prise USB</p>
+              <div class="option-badge">À partir de 49 DH</div>
+            </div>
+            
+            <div class="option-card" data-transport="train">
+              <div class="option-icon">
+                <i class="fas fa-train"></i>
+              </div>
+              <h3>Train rapide</h3>
+              <p>Al Boraq et trains régionaux</p>
+              <div class="option-badge">Réservation garantie</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION MAP -->
+  <section class="map-section" style="padding: 80px 0; background: var(--blablacar-gray-50);">
+    <div class="container">
+      <div class="section-header" style="text-align: center; margin-bottom: 48px;">
+        <h2 style="font-size: 2.5rem; font-weight: 800; color: var(--blablacar-dark); margin-bottom: 16px;">
+          Explorez le <span class="text-gradient">Maroc</span>
+        </h2>
+        <p style="font-size: 1.1rem; color: var(--blablacar-gray-600); max-width: 600px; margin: 0 auto;">
+          Découvrez tous les trajets disponibles sur notre carte interactive
+        </p>
+      </div>
+      <div id="map" style="width: 100%; height: 500px; border-radius: var(--radius-2xl); overflow: hidden; box-shadow: var(--shadow-xl);"></div>
+    </div>
+  </section>
+
+  <!-- SECTION STATISTIQUES -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">500K+</div>
+          <div class="stat-label">Membres actifs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2M+</div>
+          <div class="stat-label">Trajets réalisés</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">75%</div>
+          <div class="stat-label">Économie moyenne</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">98.7%</div>
+          <div class="stat-label">Satisfaction clients</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION EARNINGS PREMIUM -->
+  <section class="feature-section earnings-section">
+    <div class="container">
+      <div class="feature-content">
+        <div class="feature-text">
+          <h2>Gagnez jusqu'à <span class="text-gradient">1 500 DH</span> par trajet</h2>
+          <p class="feature-description">
+            Votre voiture peut devenir une source de revenus. En covoiturant régulièrement,
+            vous pouvez compenser vos frais d'entretien, d'assurance et même générer un revenu
+            complémentaire. Notre système de paiement sécurisé garantit des transactions
+            fluides et sans soucis.
+          </p>
+          <div class="feature-highlights">
+            <div class="highlight">
+              <i class="fas fa-shield-alt"></i>
+              <div>
+                <h4>Paiement sécurisé</h4>
+                <p>Transactions 100% sécurisées avec cryptage bancaire</p>
+              </div>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-bolt"></i>
+              <div>
+                <h4>Paiement instantané</h4>
+                <p>Virement immédiat après chaque trajet</p>
+              </div>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-chart-line"></i>
+              <div>
+                <h4>Optimisation des gains</h4>
+                <p>Recommandations pour maximiser vos revenus</p>
+              </div>
+            </div>
+          </div>
+          <a href="publish.html" class="btn btn-primary btn-large">
+            <i class="fas fa-rocket"></i>
+            Commencer à gagner
+          </a>
+        </div>
+        <div class="feature-image">
+          <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+               alt="Conducteur heureux gagnant de l'argent avec le covoiturage" 
+               loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION FLEXIBILITE -->
+  <section class="feature-section flexibility-section">
+    <div class="container">
+      <div class="feature-content">
+        <div class="feature-image">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+               alt="Voyageurs choisissant leur destination sur une carte" 
+               loading="lazy">
+        </div>
+        <div class="feature-text">
+          <h2>Voyagez <span class="text-gradient">quand vous voulez</span>, où vous voulez</h2>
+          <p class="feature-description">
+            Des milliers de trajets disponibles chaque jour, pour toutes les destinations
+            au Maroc. Que vous partiez au travail, en week-end ou en vacances,
+            trouvez le trajet parfait qui correspond à votre emploi du temps.
+          </p>
+          <div class="destinations-grid">
+            <div class="destination">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Casablanca → Marrakech</span>
+              <small>Dès 80 DH</small>
+            </div>
+            <div class="destination">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Rabat → Tanger</span>
+              <small>Dès 120 DH</small>
+            </div>
+            <div class="destination">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Fès → Agadir</span>
+              <small>Dès 200 DH</small>
+            </div>
+            <div class="destination">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Marrakech → Essaouira</span>
+              <small>Dès 150 DH</small>
+            </div>
+          </div>
+          <a href="search.html" class="btn btn-outline btn-large">
+            <i class="fas fa-compass"></i>
+            Explorer les destinations
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION ECOLOGIE -->
+  <section class="feature-section ecology-section">
+    <div class="container">
+      <div class="feature-content">
+        <div class="feature-text">
+          <h2>Voyagez <span class="text-gradient">écologique</span>, voyagez responsable</h2>
+          <p class="feature-description">
+            En choisissant le covoiturage, vous réduisez significativement votre empreinte
+            carbone. Chaque trajet partagé, c'est une voiture de moins sur la route,
+            moins de pollution et un pas vers un Maroc plus vert.
+          </p>
+          <div class="ecology-stats">
+            <div class="ecology-stat">
+              <div class="stat-value">-65%</div>
+              <div class="stat-label">Émissions CO₂</div>
+            </div>
+            <div class="ecology-stat">
+              <div class="stat-value">+40%</div>
+              <div class="stat-label">Taux d'occupation</div>
+            </div>
+            <div class="ecology-stat">
+              <div class="stat-value">3.2T</div>
+              <div class="stat-label">CO₂ économisé/mois</div>
+            </div>
+          </div>
+          <div class="badge eco-badge">
+            <i class="fas fa-leaf"></i>
+            Partenaire COP28
+          </div>
+        </div>
+        <div class="feature-image">
+          <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+               alt="Ville verte avec transports écologiques" 
+               loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION SECURITE PREMIUM -->
+  <section class="feature-section safety-section">
+    <div class="container">
+      <div class="feature-content">
+        <div class="feature-image">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+               alt="Sécurité et confiance dans le covoiturage" 
+               loading="lazy">
+        </div>
+        <div class="feature-text">
+          <h2><span class="text-gradient">Sécurité</span> et confiance garanties</h2>
+          <p class="feature-description">
+            Votre sécurité est notre priorité absolue. Nous vérifions systématiquement
+            l'identité de nos membres, assurons chaque trajet et mettons à disposition
+            un système d'alerte 24h/24 pour votre tranquillité d'esprit.
+          </p>
+          <div class="safety-features">
+            <div class="safety-feature">
+              <div class="safety-icon verified">
+                <i class="fas fa-user-check"></i>
+              </div>
+              <h4>Profils vérifiés</h4>
+              <p>Vérification d'identité et notation des membres</p>
+            </div>
+            <div class="safety-feature">
+              <div class="safety-icon insurance">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h4>Assurance incluse</h4>
+              <p>Couverture jusqu'à 1 000 000 DH par trajet</p>
+            </div>
+            <div class="safety-feature">
+              <div class="safety-icon support">
+                <i class="fas fa-headset"></i>
+              </div>
+              <h4>Support 24/7</h4>
+              <p>Assistance disponible à tout moment</p>
+            </div>
+          </div>
+          <a href="confiance-securite.html" class="btn btn-outline btn-large">
+            <i class="fas fa-shield-alt"></i>
+            En savoir plus sur notre sécurité
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION TEMOIGNAGES -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Ils nous font <span class="text-gradient">confiance</span></h2>
+        <p class="section-subtitle">Découvrez les expériences de nos membres satisfaits</p>
+      </div>
+      
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            "Grâce à Covoiturage Maroc, j'économise 800 DH par mois sur mes trajets
+            Casablanca-Rabat. Les conducteurs sont toujours ponctuels et sympathiques."
+          </div>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" 
+                 alt="Karim" 
+                 class="author-avatar">
+            <div class="author-info">
+              <h4>Karim El Fassi</h4>
+              <p>Voyageur régulier · ★★★★★</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            "En tant que conductrice, j'ai rencontré des personnes extraordinaires.
+            L'application est intuitive et les paiements sont instantanés. Je recommande !"
+          </div>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" 
+                 alt="Salma" 
+                 class="author-avatar">
+            <div class="author-info">
+              <h4>Salma Bennani</h4>
+              <p>Conductrice · 142 trajets</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="testimonial-card">
+          <div class="testimonial-content">
+            "Service exceptionnel ! L'équipe a résolu un problème de réservation en moins
+            de 10 minutes. Professionnalisme et efficacité au rendez-vous."
+          </div>
+          <div class="testimonial-author">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80" 
+                 alt="Mehdi" 
+                 class="author-avatar">
+            <div class="author-info">
+              <h4>Mehdi Cherkaoui</h4>
+              <p>Entrepreneur · ★★★★★</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION TRUST PREMIUM -->
+  <section class="trust-section">
+    <div class="container">
+      <div class="trust-header">
+        <h2>Une communauté de confiance</h2>
+        <p class="trust-subtitle">
+          Rejoignez des milliers de Marocains qui ont choisi une manière intelligente,
+          économique et écologique de voyager. Notre plateforme garantit des expériences
+          de voyage exceptionnelles grâce à des standards de qualité élevés.
+        </p>
+        <a href="signup.html" class="btn btn-outline">
+          <i class="fas fa-user-plus"></i>
+          Rejoindre la communauté
+        </a>
+      </div>
+
+      <div class="compare-options">
+        <h3>Pourquoi nous choisir ?</h3>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <div class="compare-icon">
+              <i class="fas fa-star"></i>
+            </div>
+            <h4>Expérience Premium</h4>
+            <ul class="compare-features">
+              <li><i class="fas fa-check"></i> Conducteurs vérifiés</li>
+              <li><i class="fas fa-check"></i> Véhicules confortables</li>
+              <li><i class="fas fa-check"></i> Service client dédié</li>
+              <li><i class="fas fa-check"></i> Paiements sécurisés</li>
+            </ul>
+            <a href="qui_somme_nous.html" class="compare-link">
+              Découvrir notre approche
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+          
+          <div class="compare-card">
+            <div class="compare-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <h4>Simplicité et Rapidité</h4>
+            <ul class="compare-features">
+              <li><i class="fas fa-check"></i> Réservation en 2 clics</li>
+              <li><i class="fas fa-check"></i> Recherche intelligente</li>
+              <li><i class="fas fa-check"></i> Notification en temps réel</li>
+              <li><i class="fas fa-check"></i> Traçage GPS</li>
+            </ul>
+            <a href="aide.html" class="compare-link">
+              Voir comment ça marche
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+          
+          <div class="compare-card">
+            <div class="compare-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h4>Engagement Social</h4>
+            <ul class="compare-features">
+              <li><i class="fas fa-check"></i> Programme écologique</li>
+              <li><i class="fas fa-check"></i> Initiatives locales</li>
+              <li><i class="fas fa-check"></i> Accessibilité pour tous</li>
+              <li><i class="fas fa-check"></i> Transparence totale</li>
+            </ul>
+            <a href="carrieres.html" class="compare-link">
+              Nos engagements
+              <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION CTA FINALE -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-content">
+        <h2>Prêt à révolutionner vos déplacements ?</h2>
+        <p>
+          Rejoignez la plus grande communauté de covoiturage au Maroc.
+          Que vous souhaitiez voyager ou faire voyager, commencez dès aujourd'hui.
+        </p>
+        <div class="cta-buttons">
+          <a href="signup.html" class="cta-button primary">
+            <i class="fas fa-rocket"></i>
+            Commencer gratuitement
+          </a>
+          <a href="search.html" class="cta-button secondary">
+            <i class="fas fa-search"></i>
+            Explorer les trajets
+          </a>
+        </div>
+        <p class="cta-note">
+          <i class="fas fa-lock"></i>
+          Aucune carte bancaire requise · Essai gratuit de 30 jours
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section">
+    <div class="container">
+      <div class="newsletter-card">
+        <div class="newsletter-content">
+          <h3><i class="fas fa-paper-plane"></i> Ne manquez rien</h3>
+          <p>Recevez nos offres exclusives et conseils de voyage</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" placeholder="Votre email" required>
+          <button type="submit" class="btn btn-primary">
+            S'inscrire
+            <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER PREMIUM -->
+  <footer class="blablacar-footer">
+    <!-- Vague décorative -->
+    <div class="footer-wave">
+      <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="currentColor"></path>
+      </svg>
+    </div>
+    
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-car"></i>
+            <span>Covoiturage<span>Maroc</span></span>
+          </div>
+          <p class="footer-description">
+            Leader du covoiturage au Maroc, nous connectons des milliers de voyageurs
+            chaque jour pour des trajets plus économiques, écologiques et sociaux.
+          </p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="search.html"><i class="fas fa-search"></i> Rechercher un trajet</a></li>
+            <li><a href="publish.html"><i class="fas fa-plus-circle"></i> Proposer un trajet</a></li>
+            <li><a href="bookings.html"><i class="fas fa-calendar-alt"></i> Gérer mes réservations</a></li>
+            <li><a href="#"><i class="fas fa-bus"></i> Voyager en bus</a></li>
+            <li><a href="#"><i class="fas fa-train"></i> Voyager en train</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Entreprise</h4>
+          <ul>
+            <li><a href="qui_somme_nous.html"><i class="fas fa-building"></i> Qui sommes-nous</a></li>
+            <li><a href="press.html"><i class="fas fa-newspaper"></i> Presse</a></li>
+            <li><a href="carrieres.html"><i class="fas fa-briefcase"></i> Carrières</a></li>
+            <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact</a></li>
+            <li><a href="#"><i class="fas fa-chart-line"></i> Blog</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="aide.html"><i class="fas fa-question-circle"></i> Centre d'aide</a></li>
+            <li><a href="confiance-securite.html"><i class="fas fa-shield-alt"></i> Sécurité</a></li>
+            <li><a href="#"><i class="fas fa-comments"></i> FAQ</a></li>
+            <li><a href="#"><i class="fas fa-phone-alt"></i> Support 24/7</a></li>
+            <li><a href="#"><i class="fas fa-exclamation-triangle"></i> Signaler un problème</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Télécharger l'app</h4>
+          <div class="app-buttons">
+            <a href="#" class="app-btn">
+              <i class="fab fa-apple"></i>
+              <div>
+                <span>Disponible sur</span>
+                <strong>App Store</strong>
+              </div>
+            </a>
+            <a href="#" class="app-btn">
+              <i class="fab fa-google-play"></i>
+              <div>
+                <span>Télécharger sur</span>
+                <strong>Google Play</strong>
+              </div>
+            </a>
+          </div>
+          <div class="app-stats">
+            <div class="rating">
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star"></i>
+              <i class="fas fa-star-half-alt"></i>
+              <span>4.8/5</span>
+            </div>
+            <p>500K+ téléchargements</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2024 Covoiturage Maroc. Tous droits réservés.</p>
+        <div class="footer-links">
+          <a href="politique-confidentialite.html">Confidentialité</a>
+          <a href="conditions-generales.html">Conditions d'utilisation</a>
+          <a href="#">Cookies</a>
+          <a href="#">Mentions légales</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <div class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth-guard.js"></script>
+  <!-- Leaflet Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  
+  <script>
+    // Gestion de l'authentification
+    document.addEventListener('DOMContentLoaded', () => {
+      const token = localStorage.getItem('token');
+      const authSection = document.getElementById('authSection');
+      
+      if (authSection) {
+        if (token) {
+          // Utilisateur connecté - menu premium
+          authSection.innerHTML = `
+            <div class="user-menu">
+              <div class="user-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="dropdown-menu">
+                <div class="dropdown-header">
+                  <div class="user-avatar small">
+                    <i class="fas fa-user"></i>
+                  </div>
+                  <div>
+                    <div class="user-name">Mon compte</div>
+                    <div class="user-email" id="userEmail"></div>
+                  </div>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a href="profile.html" class="dropdown-item">
+                  <i class="fas fa-user-circle"></i>
+                  Mon profil
+                </a>
+                <a href="bookings.html" class="dropdown-item">
+                  <i class="fas fa-ticket-alt"></i>
+                  Mes réservations
+                </a>
+                <a href="publish.html" class="dropdown-item">
+                  <i class="fas fa-plus-circle"></i>
+                  Publier un trajet
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="aide.html" class="dropdown-item">
+                  <i class="fas fa-question-circle"></i>
+                  Aide & Support
+                </a>
+                <a href="#" class="dropdown-item" id="logoutBtn">
+                  <i class="fas fa-sign-out-alt"></i>
+                  Déconnexion
+                </a>
+              </div>
+            </div>
+          `;
+          
+          // Charger les infos utilisateur
+          const userEmail = document.getElementById('userEmail');
+          const userData = localStorage.getItem('user');
+          if (userData) {
+            try {
+              const user = JSON.parse(userData);
+              if (user.email) {
+                userEmail.textContent = user.email;
+              }
+            } catch (e) {
+              console.error('Error parsing user data:', e);
+            }
+          }
+          
+          // Déconnexion
+          const logoutBtn = document.getElementById('logoutBtn');
+          if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              localStorage.clear();
+              window.location.href = 'index.html';
+            });
+          }
+        } else {
+          // Non connecté
+          authSection.innerHTML = `
+            <div class="auth-buttons">
+              <a href="login.html" class="btn btn-outline">
+                <i class="fas fa-sign-in-alt"></i>
+                Connexion
+              </a>
+              <a href="signup.html" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i>
+                Inscription
+              </a>
+            </div>
+          `;
+        }
+      }
+      
+      // Gestion des options de transport
+      document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.option-card').forEach(c => {
+            c.classList.remove('active');
+          });
+          card.classList.add('active');
+          
+          // Animation
+          card.style.animation = 'pulse 0.5s ease';
+          setTimeout(() => {
+            card.style.animation = '';
+          }, 500);
+        });
+      });
+      
+      // Gestion du menu mobile
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mainNav = document.querySelector('.main-nav');
+      
+      mobileMenuBtn.addEventListener('click', () => {
+        mainNav.classList.toggle('show');
+        mobileMenuBtn.innerHTML = mainNav.classList.contains('show') 
+          ? '<i class="fas fa-times"></i>' 
+          : '<i class="fas fa-bars"></i>';
+      });
+      
+      // Gestion du défilement header
+      const mainHeader = document.getElementById('mainHeader');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          mainHeader.classList.add('scrolled');
+        } else {
+          mainHeader.classList.remove('scrolled');
+        }
+      });
+      
+      // Back to top
+      const backToTop = document.getElementById('backToTop');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      });
+      
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      // Gestion du sélecteur de passagers
+      const passengerSelect = document.getElementById('passengerSelect');
+      const passengerDropdown = passengerSelect.querySelector('.passenger-dropdown');
+      
+      passengerSelect.addEventListener('click', (e) => {
+        e.stopPropagation();
+        passengerDropdown.style.display = passengerDropdown.style.display === 'block' ? 'none' : 'block';
+      });
+      
+      passengerDropdown.querySelectorAll('button').forEach(button => {
+        button.addEventListener('click', () => {
+          const value = button.getAttribute('data-value');
+          passengerSelect.querySelector('span').textContent = `${value} passager${value > 1 ? 's' : ''}`;
+          passengerDropdown.style.display = 'none';
+        });
+      });
+      
+      document.addEventListener('click', () => {
+        passengerDropdown.style.display = 'none';
+      });
+      
+      // Mise à jour des statistiques en temps réel
+      function updateLiveStats() {
+        const activeUsers = document.getElementById('activeUsers');
+        const activeRides = document.getElementById('activeRides');
+        const co2Saved = document.getElementById('co2Saved');
+        
+        // Simulation de données en temps réel
+        const users = Math.floor(15000 + Math.random() * 1000);
+        const rides = Math.floor(2300 + Math.random() * 200);
+        const co2 = (120 + Math.random() * 10).toFixed(1);
+        
+        activeUsers.textContent = users.toLocaleString();
+        activeRides.textContent = rides.toLocaleString();
+        co2Saved.textContent = co2;
+      }
+      
+      // Mettre à jour toutes les 30 secondes
+      updateLiveStats();
+      setInterval(updateLiveStats, 30000);
+      
+      // Newsletter
+      const newsletterForm = document.getElementById('newsletterForm');
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = newsletterForm.querySelector('input[type="email"]').value;
+        
+        // Simuler l'envoi
+        newsletterForm.innerHTML = `
+          <div class="success-message">
+            <i class="fas fa-check-circle"></i>
+            <p>Merci ! Vous êtes maintenant inscrit à notre newsletter.</p>
+          </div>
+        `;
+        
+        // Reset après 5 secondes
+        setTimeout(() => {
+          newsletterForm.innerHTML = `
+            <input type="email" placeholder="Votre email" required>
+            <button type="submit" class="btn btn-primary">
+              S'inscrire
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          `;
+        }, 5000);
+      });
+    });
+    
+    // Fonction de recherche
+    function performSearch() {
+      const departure = document.getElementById('departureInput').value;
+      const arrival = document.getElementById('arrivalInput').value;
+      const date = document.getElementById('dateInput').value;
+      const passengers = document.getElementById('passengerSelect').querySelector('span').textContent;
+      
+      if (!departure || !arrival) {
+        alert('Veuillez saisir une ville de départ et une destination.');
+        return;
+      }
+      
+      // Stocker les critères pour la page de recherche
+      sessionStorage.setItem('searchParams', JSON.stringify({
+        departure,
+        arrival,
+        date,
+        passengers
+      }));
+      
+      // Redirection vers la page de recherche
+      window.location.href = `search.html?departure=${encodeURIComponent(departure)}&arrival=${encodeURIComponent(arrival)}&date=${date}`;
+    }
+    
+    // Liste complète des villes marocaines
+    const moroccanCities = [
+      'Agadir', 'Al Hoceima', 'Azrou', 'Beni Mellal', 'Berkane', 'Berrechid', 
+      'Casablanca', 'Chefchaouen', 'Dakhla', 'El Jadida', 'Errachidia', 
+      'Essaouira', 'Fès', 'Fquih Ben Salah', 'Guelmim', 'Ifrane', 'Kenitra', 
+      'Khouribga', 'Ksar El Kebir', 'Laâyoune', 'Larache', 'Marrakech', 
+      'Meknès', 'Mohammédia', 'Nador', 'Ouarzazate', 'Oujda', 'Rabat', 
+      'Safi', 'Settat', 'Skhirat', 'Tanger', 'Taza', 'Témara', 'Tétouan', 
+      'Tiznit', 'Taourirt', 'Taroudant', 'Taza', 'Tiflet', 'Youssoufia'
+    ].sort();
+    
+    function setupCitySelector(inputId, dropdownId, searchId, listId) {
+      const wrapper = document.querySelector(`#${inputId}`).closest('.city-select-wrapper');
+      const input = document.getElementById(inputId);
+      const dropdown = document.getElementById(dropdownId);
+      const searchInput = document.getElementById(searchId);
+      const cityList = document.getElementById(listId);
+      
+      // Remplir la liste initiale
+      function populateCities(filter = '') {
+        cityList.innerHTML = '';
+        const filtered = moroccanCities.filter(city => 
+          city.toLowerCase().includes(filter.toLowerCase())
+        );
+        
+        if (filtered.length === 0) {
+          cityList.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--blablacar-gray-500);">Aucune ville trouvée</div>';
+          return;
+        }
+        
+        filtered.forEach(city => {
+          const item = document.createElement('div');
+          item.className = 'city-item';
+          item.innerHTML = `<i class="fas fa-map-marker-alt"></i><span>${city}</span>`;
+          item.addEventListener('click', () => {
+            input.value = city;
+            wrapper.classList.remove('active');
+            searchInput.value = '';
+            populateCities('');
+          });
+          cityList.appendChild(item);
+        });
+      }
+      
+      // Ouvrir/fermer le dropdown
+      input.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isActive = wrapper.classList.contains('active');
+        document.querySelectorAll('.city-select-wrapper').forEach(w => w.classList.remove('active'));
+        if (!isActive) {
+          wrapper.classList.add('active');
+          searchInput.focus();
+        }
+      });
+      
+      // Recherche dans la liste
+      searchInput.addEventListener('input', (e) => {
+        populateCities(e.target.value);
+      });
+      
+      // Fermer en cliquant ailleurs
+      document.addEventListener('click', (e) => {
+        if (!wrapper.contains(e.target)) {
+          wrapper.classList.remove('active');
+        }
+      });
+      
+      // Initialiser la liste
+      populateCities('');
+    }
+    
+    // Initialiser les sélecteurs de villes
+    document.addEventListener('DOMContentLoaded', () => {
+      setupCitySelector('departureInput', 'departureDropdown', 'departureSearch', 'departureCityList');
+      setupCitySelector('arrivalInput', 'arrivalDropdown', 'arrivalSearch', 'arrivalCityList');
+      
+      // Définir la date minimale (aujourd'hui)
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('dateInput').min = today;
+      document.getElementById('dateInput').value = today;
+      
+      // Initialiser la map
+      initMap();
+    });
+    
+    // Initialiser la carte Leaflet
+    function initMap() {
+      // Centre du Maroc
+      const map = L.map('map').setView([31.7917, -7.0926], 6);
+      
+      // Ajouter les tuiles OpenStreetMap
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap contributors',
+        maxZoom: 19
+      }).addTo(map);
+      
+      // Villes principales du Maroc avec marqueurs
+      const cities = [
+        { name: 'Casablanca', lat: 33.5731, lng: -7.5898, population: '3.3M' },
+        { name: 'Rabat', lat: 34.0209, lng: -6.8416, population: '577K' },
+        { name: 'Marrakech', lat: 31.6295, lng: -7.9811, population: '928K' },
+        { name: 'Fès', lat: 34.0331, lng: -5.0003, population: '1.1M' },
+        { name: 'Tanger', lat: 35.7595, lng: -5.8340, population: '947K' },
+        { name: 'Agadir', lat: 30.4278, lng: -9.5981, population: '421K' },
+        { name: 'Meknès', lat: 33.8958, lng: -5.5475, population: '632K' },
+        { name: 'Oujda', lat: 34.6814, lng: -1.9086, population: '494K' }
+      ];
+      
+      // Ajouter des marqueurs pour chaque ville
+      cities.forEach(city => {
+        const marker = L.marker([city.lat, city.lng]).addTo(map);
+        marker.bindPopup(`
+          <div style="text-align: center; padding: 8px;">
+            <h3 style="margin: 0 0 8px 0; color: var(--blablacar-blue); font-size: 1.1rem;">${city.name}</h3>
+            <p style="margin: 0; color: var(--blablacar-gray-600); font-size: 0.9rem;">Population: ${city.population}</p>
+            <a href="search.html?departure=${encodeURIComponent(city.name)}" style="display: inline-block; margin-top: 8px; padding: 6px 12px; background: var(--blablacar-blue); color: white; border-radius: 6px; text-decoration: none; font-size: 0.85rem;">
+              Voir les trajets
+            </a>
+          </div>
+        `);
+      });
+      
+      // Style de la map
+      map.on('load', () => {
+        document.getElementById('map').style.border = '2px solid var(--blablacar-gray-200)';
+      });
+    }
+  </script>
+  
+  <style>
+    /* Styles additionnels pour l'index */
+    .live-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+    
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.1rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 16px 24px;
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .stat-item i {
+      color: var(--blablacar-green);
+      font-size: 1.3rem;
+    }
+    
+    .stat-item strong {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    
+    .option-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--blablacar-green);
+      color: var(--white);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    
+    .feature-highlights {
+      margin: 32px 0;
+    }
+    
+    .highlight {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 20px;
+      background: var(--blablacar-gray-50);
+      border-radius: var(--radius-lg);
+      transition: transform var(--transition-normal);
+    }
+    
+    .highlight:hover {
+      transform: translateX(10px);
+    }
+    
+    .highlight i {
+      font-size: 1.8rem;
+      color: var(--blablacar-blue);
+      background: var(--blablacar-blue-light);
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 16px;
+    }
+    
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 32px 0;
+    }
+    
+    .destination {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      background: var(--blablacar-gray-50);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--blablacar-gray-200);
+      transition: all var(--transition-normal);
+    }
+    
+    .destination:hover {
+      background: var(--blablacar-blue-light);
+      border-color: var(--blablacar-blue);
+      transform: translateY(-2px);
+    }
+    
+    .destination i {
+      color: var(--blablacar-blue);
+    }
+    
+    .destination small {
+      margin-left: auto;
+      color: var(--blablacar-green);
+      font-weight: 600;
+    }
+    
+    .ecology-stats {
+      display: flex;
+      gap: 40px;
+      margin: 32px 0;
+    }
+    
+    .ecology-stat {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--blablacar-green);
+    }
+    
+    .stat-label {
+      color: var(--blablacar-gray-600);
+      font-size: 0.95rem;
+    }
+    
+    .eco-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--blablacar-green);
+      color: var(--white);
+      padding: 12px 24px;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+    }
+    
+    .safety-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 40px 0;
+    }
+    
+    .safety-feature {
+      text-align: center;
+      padding: 24px;
+      background: var(--blablacar-gray-50);
+      border-radius: var(--radius-lg);
+      transition: transform var(--transition-normal);
+    }
+    
+    .safety-feature:hover {
+      transform: translateY(-5px);
+    }
+    
+    .safety-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin: 0 auto 16px;
+    }
+    
+    .safety-icon.verified {
+      background: rgba(0, 175, 245, 0.1);
+      color: var(--blablacar-blue);
+    }
+    
+    .safety-icon.insurance {
+      background: rgba(0, 210, 184, 0.1);
+      color: var(--blablacar-green);
+    }
+    
+    .safety-icon.support {
+      background: rgba(255, 122, 0, 0.1);
+      color: var(--blablacar-orange);
+    }
+    
+    .newsletter-section {
+      padding: 80px 0;
+      background: var(--blablacar-gray-50);
+    }
+    
+    .newsletter-card {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-xl);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .newsletter-content h3 {
+      font-size: 2rem;
+      color: var(--blablacar-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .newsletter-content p {
+      color: var(--blablacar-gray-600);
+      font-size: 1.1rem;
+    }
+    
+    .newsletter-form {
+      display: flex;
+      gap: 16px;
+      min-width: 400px;
+    }
+    
+    .newsletter-form input {
+      flex: 1;
+      padding: 18px 24px;
+      border: 2px solid var(--blablacar-gray-300);
+      border-radius: var(--radius-full);
+      font-size: 1rem;
+      transition: all var(--transition-normal);
+    }
+    
+    .newsletter-form input:focus {
+      outline: none;
+      border-color: var(--blablacar-blue);
+      box-shadow: 0 0 0 3px rgba(0, 175, 245, 0.1);
+    }
+    
+    .success-message {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--blablacar-green);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    
+    .city-select-wrapper {
+      position: relative;
+    }
+    
+    .city-select-icon {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--blablacar-gray-500);
+      pointer-events: none;
+      transition: transform var(--transition-normal);
+    }
+    
+    .city-select-wrapper.active .city-select-icon {
+      transform: translateY(-50%) rotate(180deg);
+    }
+    
+    .city-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      z-index: 1000;
+      display: none;
+      max-height: 400px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 2px solid var(--blablacar-gray-200);
+    }
+    
+    .city-select-wrapper.active .city-dropdown {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+    
+    .city-search-box {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      padding: 16px;
+      border-bottom: 1px solid var(--blablacar-gray-200);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 10;
+    }
+    
+    .city-search-box i {
+      color: var(--blablacar-gray-500);
+    }
+    
+    .city-search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      color: var(--blablacar-gray-800);
+    }
+    
+    .city-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    
+    .city-item {
+      padding: 14px 16px;
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--blablacar-gray-800);
+    }
+    
+    .city-item:hover {
+      background: var(--blablacar-blue-light);
+      color: var(--blablacar-blue);
+      transform: translateX(4px);
+    }
+    
+    .city-item i {
+      color: var(--blablacar-gray-400);
+      font-size: 0.9rem;
+    }
+    
+    .city-item:hover i {
+      color: var(--blablacar-blue);
+    }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .passenger-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      z-index: 1000;
+      display: none;
+    }
+    
+    .passenger-dropdown button {
+      width: 100%;
+      padding: 16px 20px;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition-fast);
+    }
+    
+    .passenger-dropdown button:hover {
+      background: var(--blablacar-gray-50);
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--blablacar-dark);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 8px;
+    }
+    
+    .dropdown-header {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--blablacar-gray-200);
+    }
+    
+    .user-avatar.small {
+      width: 40px;
+      height: 40px;
+      font-size: 1rem;
+    }
+    
+    .user-name {
+      font-weight: 700;
+      color: var(--blablacar-dark);
+    }
+    
+    .user-email {
+      font-size: 0.9rem;
+      color: var(--blablacar-gray-600);
+    }
+    
+    .app-stats {
+      margin-top: 24px;
+    }
+    
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #FFD700;
+      margin-bottom: 8px;
+    }
+    
+    .rating span {
+      color: var(--white);
+      margin-left: 8px;
+      font-weight: 600;
+    }
+    
+    .app-stats p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+    
+    @media (max-width: 992px) {
+      .newsletter-card {
+        flex-direction: column;
+        gap: 32px;
+        text-align: center;
+        padding: 40px;
+      }
+      
+      .newsletter-form {
+        min-width: auto;
+        width: 100%;
+      }
+      
+      .safety-features {
+        grid-template-columns: 1fr;
+      }
+      
+      .ecology-stats {
+        flex-direction: column;
+        gap: 24px;
+      }
+      
+      .destinations-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .main-nav {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        flex-direction: column;
+        padding: 20px;
+        box-shadow: var(--shadow-xl);
+        display: none;
+        z-index: 999;
+      }
+      
+      .main-nav.show {
+        display: flex;
+      }
+      
+      .live-stats {
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+      }
+      
+      .stat-item {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .feature-highlights .highlight {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero-title {
+        font-size: 2rem;
+      }
+      
+      .search-form {
+        padding: 24px;
+      }
+      
+      .newsletter-form {
+        flex-direction: column;
+      }
+      
+      .newsletter-form input,
+      .newsletter-form button {
+        width: 100%;
+      }
+    }
+  </style>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aide - Covoiturage Maroc</title>
+    
+    <!-- AJOUTEZ CE FICHIER ! -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/aide.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header identique à index.html -->
+    <header class="blablacar-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-car"></i>
+                    <span class="logo-text">Covoiturage<span class="logo-highlight">Maroc</span></span>
+                </a>
+                <nav class="main-nav">
+                    <a href="search.html" class="nav-link">
+                        <i class="fas fa-search"></i>
+                        <span>Rechercher</span>
+                    </a>
+                    <a href="publish.html" class="nav-link nav-highlight">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Publier un trajet</span>
+                    </a>
+                    <a href="aide.html" class="nav-link active">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Aide</span>
+                    </a>
+                    <!-- Section authentification -->
+                    <div id="authSection">
+                        <!-- Rempli dynamiquement -->
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="aide-container">
+        <div class="container">
+            <div class="aide-main">
+                <!-- En-tête -->
+                <div class="aide-header">
+                    <h1 class="aide-title">Centre d'aide</h1>
+                    <p class="aide-subtitle">Bienvenue dans notre centre d'aide. Trouvez rapidement les réponses à vos questions.</p>
+                </div>
+
+                <!-- Section FAQ -->
+                <section class="faq-section">
+                    <h2><i class="fas fa-question-circle"></i> Questions fréquentes (FAQ)</h2>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-search"></i>
+                            <span>Comment réserver un trajet ?</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>1. Connectez-vous à votre compte</p>
+                            <p>2. Recherchez un trajet avec vos critères</p>
+                            <p>3. Sélectionnez un conducteur</p>
+                            <p>4. Validez la réservation et payez en ligne</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-car"></i>
+                            <span>Comment publier un trajet ?</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>1. Cliquez sur "Publier un trajet"</p>
+                            <p>2. Indiquez votre départ, arrivée, date et heure</p>
+                            <p>3. Fixez votre prix et le nombre de places</p>
+                            <p>4. Validez la publication</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Comment sont calculés les prix ?</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Les prix sont calculés automatiquement en fonction de la distance, du temps et des frais de péage. Les conducteurs peuvent ajuster dans une certaine limite.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-lock"></i>
+                            <span>Comment modifier mon mot de passe ?</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Allez dans "Mon compte" > "Sécurité" > "Modifier mot de passe". Vous recevrez un email de confirmation.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <i class="fas fa-calendar-times"></i>
+                            <span>Puis-je annuler une réservation ?</span>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Oui, jusqu'à 24h avant le trajet sans frais. Moins de 24h, des frais d'annulation peuvent s'appliquer.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact -->
+                <section class="contact-section">
+                    <h2><i class="fas fa-headset"></i> Besoin d'aide supplémentaire ?</h2>
+                    
+                    <div class="contact-box">
+                        <h3>Notre équipe support est là pour vous aider :</h3>
+                        
+                        <div class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email : support@covoituragemaroc.ma</span>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <span>Téléphone : +212 5 XX XX XX XX (9h-18h)</span>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>Chat : Disponible sur l'application mobile</span>
+                        </div>
+                        
+                        <a href="contact.html" class="btn btn-primary" style="margin-top: 20px;">
+                            <i class="fas fa-paper-plane"></i>
+                            Contactez-nous
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer identique à index.html -->
+    <footer class="blablacar-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-car"></i>
+                        <span>Covoiturage<span>Maroc</span></span>
+                    </div>
+                    <p class="footer-description">
+                        La plateforme de covoiturage préférée des Marocains. Voyagez malin, voyagez ensemble.
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Accueil</a></li>
+                        <li><a href="search.html">Rechercher un trajet</a></li>
+                        <li><a href="publish.html">Publier un trajet</a></li>
+                        <li><a href="aide.html">Aide</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="aide.html">Centre d'aide</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="confiance-securite.html">Sécurité</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Légal</h4>
+                    <ul>
+                        <li><a href="conditions-generales.html">Conditions générales</a></li>
+                        <li><a href="politique-confidentialite.html">Confidentialité</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📧 contact@covoituragemaroc.ma</li>
+                        <li>📱 +212 5 XX XX XX XX</li>
+                        <li>🏢 Casablanca, Maroc</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Covoiturage Maroc. Tous droits réservés.</p>
+                <div class="footer-links">
+                    <a href="politique-confidentialite.html">Confidentialité</a>
+                    <a href="conditions-generales.html">Conditions</a>
+                    <a href="aide.html">Aide</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+    <script>
+        // Gestion de l'authentification (identique à index.html)
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('token');
+            const authSection = document.getElementById('authSection');
+            
+            if (authSection) {
+                if (token) {
+                    // Utilisateur connecté
+                    authSection.innerHTML = `
+                        <a href="bookings.html" class="nav-link">
+                            <i class="fas fa-ticket-alt"></i>
+                            <span>Mes trajets</span>
+                        </a>
+                        <div class="user-menu">
+                            <div class="user-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="dropdown-menu">
+                                <a href="profile.html" class="dropdown-item"><i class="fas fa-user"></i> Mon profil</a>
+                                <a href="bookings.html" class="dropdown-item"><i class="fas fa-ticket-alt"></i> Mes réservations</a>
+                                <a href="#" class="dropdown-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Déconnexion</a>
+                            </div>
+                        </div>
+                    `;
+                    
+                    // Déconnexion
+                    const logoutBtn = document.getElementById('logoutBtn');
+                    if (logoutBtn) {
+                        logoutBtn.addEventListener('click', (e) => {
+                            e.preventDefault();
+                            localStorage.clear();
+                            window.location.href = 'index.html';
+                        });
+                    }
+                } else {
+                    // Non connecté
+                    authSection.innerHTML = `
+                        <div class="auth-buttons">
+                            <a href="login.html" class="btn btn-outline">Connexion</a>
+                            <a href="signup.html" class="btn btn-primary">Inscription</a>
+                        </div>
+                    `;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

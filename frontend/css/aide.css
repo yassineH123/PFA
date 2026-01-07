@@ -1,0 +1,252 @@
+/* aide.css */
+.aide-container {
+    padding: 60px 0;
+    background: var(--gray-50);
+    min-height: calc(100vh - 200px);
+}
+
+.aide-main {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.aide-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.aide-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--blablacar-dark);
+    margin-bottom: 15px;
+}
+
+.aide-subtitle {
+    font-size: 1.2rem;
+    color: var(--gray-600);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Sections */
+.faq-section,
+.contact-section {
+    margin-bottom: 50px;
+}
+
+.faq-section h2,
+.contact-section h2 {
+    font-size: 1.8rem;
+    color: var(--blablacar-dark);
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* FAQ Items */
+.faq-item {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+    border-left: 4px solid var(--blablacar-blue);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 175, 245, 0.1);
+}
+
+.faq-question {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: var(--blablacar-blue);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.faq-question i {
+    font-size: 1.3rem;
+    width: 30px;
+    text-align: center;
+}
+
+.faq-answer {
+    color: var(--gray-700);
+    line-height: 1.6;
+    padding-left: 45px;
+}
+
+.faq-answer p {
+    margin-bottom: 8px;
+}
+
+/* Contact Box */
+.contact-box {
+    background: linear-gradient(135deg, var(--blablacar-dark), var(--blablacar-blue));
+    color: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 175, 245, 0.2);
+}
+
+.contact-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+.contact-method {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    font-size: 1.1rem;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.contact-method i {
+    font-size: 1.4rem;
+    color: var(--blablacar-green);
+}
+
+/* Boutons */
+.btn {
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: var(--white);
+    color: var(--blablacar-blue);
+    border: 2px solid var(--white);
+}
+
+.btn-primary:hover {
+    background: transparent;
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .aide-container {
+        padding: 40px 0;
+    }
+    
+    .aide-title {
+        font-size: 2.2rem;
+    }
+    
+    .faq-item {
+        padding: 20px;
+    }
+    
+    .faq-answer {
+        padding-left: 35px;
+    }
+    
+    .contact-box {
+        padding: 30px 20px;
+    }
+    
+    .contact-method {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
+
+/* Menu utilisateur (identique à index.html) */
+.user-menu {
+    position: relative;
+    display: inline-block;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--gray-100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-600);
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+    display: none;
+    z-index: 1000;
+    padding: 8px 0;
+    border: 1px solid var(--gray-200);
+}
+
+.user-menu:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: var(--gray-700);
+    font-size: 0.95rem;
+    transition: all 0.2s;
+}
+
+.dropdown-item:hover {
+    background: var(--gray-50);
+    color: var(--blablacar-blue);
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--blablacar-blue);
+    border: 2px solid var(--blablacar-blue);
+    padding: 10px 20px;
+    border-radius: 50px;
+}
+
+.btn-outline:hover {
+    background: var(--blablacar-blue);
+    color: var(--white);
+}

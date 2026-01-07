@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rechercher un trajet - Covoiturage Maroc</title>
+  <meta name="description" content="Trouvez le trajet parfait parmi des milliers d'options de covoiturage au Maroc. Réservez en quelques clics !">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/search.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Additional styles for search page */
+    .search-progress {
+      margin-bottom: 40px;
+    }
+    
+    .progress-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .progress-steps::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--blablacar-gray-300);
+      z-index: 1;
+    }
+    
+    .progress-step {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      flex: 1;
+    }
+    
+    .step-number {
+      width: 40px;
+      height: 40px;
+      background: var(--white);
+      border: 2px solid var(--blablacar-gray-300);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--blablacar-gray-500);
+      margin: 0 auto 12px;
+      transition: all var(--transition-normal);
+    }
+    
+    .progress-step.active .step-number {
+      background: var(--blablacar-blue);
+      border-color: var(--blablacar-blue);
+      color: var(--white);
+    }
+    
+    .progress-step.completed .step-number {
+      background: var(--blablacar-green);
+      border-color: var(--blablacar-green);
+      color: var(--white);
+    }
+    
+    .step-label {
+      font-size: 0.9rem;
+      color: var(--blablacar-gray-600);
+      font-weight: 500;
+    }
+    
+    .progress-step.active .step-label {
+      color: var(--blablacar-blue);
+      font-weight: 600;
+    }
+    
+    .search-tips {
+      background: var(--blablacar-blue-light);
+      border-radius: var(--radius-xl);
+      padding: 24px 32px;
+      margin-bottom: 40px;
+      border-left: 4px solid var(--blablacar-blue);
+    }
+    
+    .search-tips-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    
+    .search-tips-header i {
+      color: var(--blablacar-blue);
+      font-size: 1.5rem;
+    }
+    
+    .search-tips-header h3 {
+      color: var(--blablacar-dark);
+      margin: 0;
+      font-size: 1.3rem;
+    }
+    
+    .search-tips-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    
+    .search-tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--blablacar-gray-700);
+    }
+    
+    .search-tip i {
+      color: var(--blablacar-green);
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    
+    .save-search {
+      background: var(--white);
+      border: 2px solid var(--blablacar-gray-300);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    
+    .save-search-content h4 {
+      color: var(--blablacar-dark);
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+    
+    .save-search-content p {
+      color: var(--blablacar-gray-600);
+      margin: 0;
+      font-size: 0.95rem;
+    }
+    
+    .save-search-btn {
+      padding: 12px 28px;
+      background: var(--white);
+      border: 2px solid var(--blablacar-blue);
+      color: var(--blablacar-blue);
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all var(--transition-normal);
+      flex-shrink: 0;
+    }
+    
+    .save-search-btn:hover {
+      background: var(--blablacar-blue);
+      color: var(--white);
+    }
+    
+    .search-history {
+      margin-top: 40px;
+    }
+    
+    .history-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    
+    .history-header h3 {
+      color: var(--blablacar-dark);
+      font-size: 1.3rem;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .clear-history {
+      color: var(--blablacar-gray-600);
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+    
+    .clear-history:hover {
+      color: var(--blablacar-blue);
+    }
+    
+    .history-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .history-item {
+      background: var(--white);
+      border: 1px solid var(--blablacar-gray-200);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      transition: all var(--transition-normal);
+      cursor: pointer;
+    }
+    
+    .history-item:hover {
+      border-color: var(--blablacar-blue);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .history-route {
+      font-weight: 600;
+      color: var(--blablacar-dark);
+      margin-bottom: 8px;
+    }
+    
+    .history-details {
+      display: flex;
+      justify-content: space-between;
+      color: var(--blablacar-gray-600);
+      font-size: 0.9rem;
+    }
+    
+    /* Ride card loading skeleton */
+    .skeleton-ride {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: 40px;
+      border: 1px solid var(--blablacar-gray-200);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .skeleton-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--blablacar-gray-200);
+    }
+    
+    .skeleton-price {
+      width: 120px;
+      height: 40px;
+      background: var(--blablacar-gray-200);
+      border-radius: var(--radius-lg);
+    }
+    
+    .skeleton-meta {
+      display: flex;
+      gap: 24px;
+    }
+    
+    .skeleton-meta-item {
+      width: 80px;
+      height: 20px;
+      background: var(--blablacar-gray-200);
+      border-radius: var(--radius-sm);
+    }
+    
+    .skeleton-details {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 32px;
+      margin-bottom: 32px;
+    }
+    
+    .skeleton-location {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    
+    .skeleton-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--blablacar-gray-200);
+      border-radius: 50%;
+    }
+    
+    .skeleton-location-text {
+      flex: 1;
+    }
+    
+    .skeleton-text {
+      height: 20px;
+      background: var(--blablacar-gray-200);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+    
+    .skeleton-text.short {
+      width: 80%;
+    }
+    
+    .skeleton-route {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .skeleton-line {
+      width: 100%;
+      height: 2px;
+      background: var(--blablacar-gray-200);
+    }
+    
+    .skeleton-duration {
+      width: 100px;
+      height: 30px;
+      background: var(--blablacar-gray-200);
+      border-radius: var(--radius-full);
+    }
+    
+    /* Sélecteur de villes */
+    .city-select-wrapper {
+      position: relative;
+    }
+    
+    .city-select-icon {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--blablacar-gray-500);
+      pointer-events: none;
+      transition: transform var(--transition-normal);
+    }
+    
+    .city-select-wrapper.active .city-select-icon {
+      transform: translateY(-50%) rotate(180deg);
+    }
+    
+    .city-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-xl);
+      z-index: 1000;
+      display: none;
+      max-height: 400px;
+      overflow: hidden;
+      margin-top: 8px;
+      border: 2px solid var(--blablacar-gray-200);
+    }
+    
+    .city-select-wrapper.active .city-dropdown {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+    
+    .city-search-box {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      padding: 16px;
+      border-bottom: 1px solid var(--blablacar-gray-200);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 10;
+    }
+    
+    .city-search-box i {
+      color: var(--blablacar-gray-500);
+    }
+    
+    .city-search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      color: var(--blablacar-gray-800);
+    }
+    
+    .city-list {
+      max-height: 320px;
+      overflow-y: auto;
+      padding: 8px;
+    }
+    
+    .city-item {
+      padding: 14px 16px;
+      cursor: pointer;
+      border-radius: var(--radius-md);
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--blablacar-gray-800);
+    }
+    
+    .city-item:hover {
+      background: var(--blablacar-blue-light);
+      color: var(--blablacar-blue);
+      transform: translateX(4px);
+    }
+    
+    .city-item i {
+      color: var(--blablacar-gray-400);
+      font-size: 0.9rem;
+    }
+    
+    .city-item:hover i {
+      color: var(--blablacar-blue);
+    }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .progress-steps {
+        flex-direction: column;
+        gap: 24px;
+        align-items: flex-start;
+      }
+      
+      .progress-steps::before {
+        display: none;
+      }
+      
+      .progress-step {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        text-align: left;
+      }
+      
+      .step-number {
+        margin: 0;
+        flex-shrink: 0;
+      }
+      
+      .search-tips-list {
+        grid-template-columns: 1fr;
+      }
+      
+      .save-search {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .save-search-btn {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .skeleton-details {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      
+      .skeleton-route {
+        order: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="blablacar-header" id="mainHeader">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-car"></i>
+          </div>
+          <span class="logo-text">Covoiturage<span class="logo-highlight">Maroc</span></span>
+        </a>
+
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Accueil</span>
+          </a>
+          <a href="publish.html" class="nav-link">
+            <i class="fas fa-plus-circle"></i>
+            <span>Publier</span>
+          </a>
+          <a href="bookings.html" class="nav-link">
+            <i class="fas fa-ticket-alt"></i>
+            <span>Mes trajets</span>
+          </a>
+          
+          <div id="authSection">
+            <!-- Rempli par JavaScript -->
+          </div>
+        </nav>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu mobile">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Page Content -->
+  <main class="search-page">
+    <div class="container">
+      <!-- Search Progress -->
+      <div class="search-progress">
+        <div class="progress-steps">
+          <div class="progress-step active" id="step1">
+            <div class="step-number">1</div>
+            <div class="step-label">Recherche</div>
+          </div>
+          <div class="progress-step" id="step2">
+            <div class="step-number">2</div>
+            <div class="step-label">Sélection</div>
+          </div>
+          <div class="progress-step" id="step3">
+            <div class="step-number">3</div>
+            <div class="step-label">Réservation</div>
+          </div>
+          <div class="progress-step" id="step4">
+            <div class="step-number">4</div>
+            <div class="step-label">Confirmation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Hero -->
+      <div class="search-hero">
+        <h1>Où souhaitez-vous aller ?</h1>
+        <p class="search-hero-subtitle">
+          Trouvez le trajet parfait parmi des milliers d'options à travers le Maroc
+        </p>
+      </div>
+
+      <!-- Search Tips -->
+      <div class="search-tips">
+        <div class="search-tips-header">
+          <i class="fas fa-lightbulb"></i>
+          <h3>Conseils pour votre recherche</h3>
+        </div>
+        <div class="search-tips-list">
+          <div class="search-tip">
+            <i class="fas fa-check-circle"></i>
+            <span>Les trajets publiés 48h à l'avance ont plus de choix</span>
+          </div>
+          <div class="search-tip">
+            <i class="fas fa-check-circle"></i>
+            <span>Élargissez vos dates pour plus d'options</span>
+          </div>
+          <div class="search-tip">
+            <i class="fas fa-check-circle"></i>
+            <span>Les trajets avec réservation instantanée sont confirmés immédiatement</span>
+          </div>
+          <div class="search-tip">
+            <i class="fas fa-check-circle"></i>
+            <span>Vérifiez les avis et le taux de réponse des conducteurs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save Search -->
+      <div class="save-search">
+        <div class="save-search-content">
+          <h4>Recherche fréquente ? Enregistrez-la !</h4>
+          <p>Nous vous enverrons une alerte quand de nouveaux trajets correspondant à vos critères seront disponibles.</p>
+        </div>
+        <button class="save-search-btn" id="saveSearchBtn">
+          <i class="fas fa-bell"></i>
+          Activer les alertes
+        </button>
+      </div>
+
+      <!-- Search Box -->
+      <div class="search-box">
+        <form id="searchForm" class="search-form">
+          <div class="form-group">
+            <label for="departure">
+              <i class="fas fa-map-marker-alt"></i>
+              Départ
+            </label>
+            <div class="city-select-wrapper">
+              <input type="text" id="departure" placeholder="Cliquez pour choisir une ville" required readonly>
+              <i class="fas fa-chevron-down city-select-icon"></i>
+              <div class="city-dropdown" id="departureDropdown">
+                <div class="city-search-box">
+                  <i class="fas fa-search"></i>
+                  <input type="text" placeholder="Rechercher une ville..." id="departureSearch">
+                </div>
+                <div class="city-list" id="departureCityList"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="arrival">
+              <i class="fas fa-map-marker-alt"></i>
+              Destination
+            </label>
+            <div class="city-select-wrapper">
+              <input type="text" id="arrival" placeholder="Cliquez pour choisir une ville" required readonly>
+              <i class="fas fa-chevron-down city-select-icon"></i>
+              <div class="city-dropdown" id="arrivalDropdown">
+                <div class="city-search-box">
+                  <i class="fas fa-search"></i>
+                  <input type="text" placeholder="Rechercher une ville..." id="arrivalSearch">
+                </div>
+                <div class="city-list" id="arrivalCityList"></div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="date">
+              <i class="fas fa-calendar"></i>
+              Date
+            </label>
+            <input type="date" id="date" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="passengers">
+              <i class="fas fa-users"></i>
+              Passagers
+            </label>
+            <select id="passengers">
+              <option value="1">1 passager</option>
+              <option value="2">2 passagers</option>
+              <option value="3">3 passagers</option>
+              <option value="4">4 passagers</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="search-btn">
+            <i class="fas fa-search"></i>
+            Rechercher des trajets
+          </button>
+        </form>
+      </div>
+
+      <!-- Quick Filters -->
+      <div class="quick-filters">
+        <button class="quick-filter active" data-filter="all">
+          <i class="fas fa-car"></i>
+          Tous les trajets
+        </button>
+        <button class="quick-filter" data-filter="instant">
+          <i class="fas fa-bolt"></i>
+          Réservation instantanée
+        </button>
+        <button class="quick-filter" data-filter="flexible">
+          <i class="fas fa-calendar-alt"></i>
+          Dates flexibles
+        </button>
+        <button class="quick-filter" data-filter="verified">
+          <i class="fas fa-shield-alt"></i>
+          Conducteurs vérifiés
+        </button>
+        <button class="quick-filter" data-filter="women">
+          <i class="fas fa-female"></i>
+          Trajets entre femmes
+        </button>
+        <button class="quick-filter" data-filter="eco">
+          <i class="fas fa-leaf"></i>
+          Trajets écologiques
+        </button>
+      </div>
+
+      <!-- Advanced Filters -->
+      <div class="advanced-filters" id="advancedFilters">
+        <div class="advanced-header">
+          <h3>
+            <i class="fas fa-sliders-h"></i>
+            Filtres avancés
+          </h3>
+          <button class="toggle-advanced" id="closeAdvanced">
+            <i class="fas fa-times"></i>
+            Fermer
+          </button>
+        </div>
+        
+        <div class="advanced-grid">
+          <div class="advanced-option" data-option="price">
+            <div class="option-icon">
+              <i class="fas fa-tag"></i>
+            </div>
+            <h4>Prix maximum</h4>
+            <p>Définissez votre budget maximum</p>
+          </div>
+          
+          <div class="advanced-option" data-option="time">
+            <div class="option-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h4>Heure de départ</h4>
+            <p>Choisissez vos créneaux horaires</p>
+          </div>
+          
+          <div class="advanced-option" data-option="comfort">
+            <div class="option-icon">
+              <i class="fas fa-couch"></i>
+            </div>
+            <h4>Confort</h4>
+            <p>Wi-Fi, climatisation, etc.</p>
+          </div>
+          
+          <div class="advanced-option" data-option="luggage">
+            <div class="option-icon">
+              <i class="fas fa-suitcase"></i>
+            </div>
+            <h4>Bagages</h4>
+            <p>Spécifiez vos besoins</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Show Advanced Filters Button -->
+      <div class="text-center" style="margin-bottom: 40px;">
+        <button class="btn btn-outline" id="showAdvanced">
+          <i class="fas fa-sliders-h"></i>
+          Filtres avancés
+        </button>
+      </div>
+
+      <!-- Results Header -->
+      <div class="results-header">
+        <div class="results-count">
+          <span id="resultsCount">0</span> trajets trouvés
+        </div>
+        <div class="sort-options">
+          <span class="sort-label">Trier par :</span>
+          <select class="sort-select" id="sortSelect">
+            <option value="recommended">Recommandé</option>
+            <option value="price_asc">Prix (croissant)</option>
+            <option value="price_desc">Prix (décroissant)</option>
+            <option value="departure_asc">Heure de départ</option>
+            <option value="rating_desc">Meilleures notes</option>
+            <option value="seats_desc">Plus de places</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Results Grid -->
+      <div class="results-grid" id="resultsGrid">
+        <!-- Les trajets seront chargés ici -->
+      </div>
+
+      <!-- No Results Template -->
+      <div class="no-results" id="noResults" style="display: none;">
+        <div class="no-results-icon">
+          <i class="fas fa-search"></i>
+        </div>
+        <h3>Aucun trajet trouvé</h3>
+        <p>Essayez d'élargir vos critères de recherche ou publiez un trajet si vous êtes conducteur.</p>
+        <div class="cta-buttons" style="margin-top: 32px;">
+          <a href="publish.html" class="btn btn-primary">
+            <i class="fas fa-plus-circle"></i>
+            Publier un trajet
+          </a>
+          <button class="btn btn-outline" id="modifySearch">
+            Modifier la recherche
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading Skeletons -->
+      <div class="results-grid" id="loadingSkeletons">
+        <!-- Squelettes de chargement -->
+        <div class="skeleton-ride">
+          <div class="skeleton-header">
+            <div class="skeleton-price"></div>
+            <div class="skeleton-meta">
+              <div class="skeleton-meta-item"></div>
+              <div class="skeleton-meta-item"></div>
+            </div>
+          </div>
+          <div class="skeleton-details">
+            <div class="skeleton-location">
+              <div class="skeleton-icon"></div>
+              <div class="skeleton-location-text">
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+              </div>
+            </div>
+            <div class="skeleton-route">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-duration"></div>
+            </div>
+            <div class="skeleton-location">
+              <div class="skeleton-icon"></div>
+              <div class="skeleton-location-text">
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="skeleton-ride">
+          <div class="skeleton-header">
+            <div class="skeleton-price"></div>
+            <div class="skeleton-meta">
+              <div class="skeleton-meta-item"></div>
+              <div class="skeleton-meta-item"></div>
+            </div>
+          </div>
+          <div class="skeleton-details">
+            <div class="skeleton-location">
+              <div class="skeleton-icon"></div>
+              <div class="skeleton-location-text">
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+              </div>
+            </div>
+            <div class="skeleton-route">
+              <div class="skeleton-line"></div>
+              <div class="skeleton-duration"></div>
+            </div>
+            <div class="skeleton-location">
+              <div class="skeleton-icon"></div>
+              <div class="skeleton-location-text">
+                <div class="skeleton-text"></div>
+                <div class="skeleton-text short"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pagination -->
+      <div class="search-pagination" id="pagination" style="display: none;">
+        <!-- La pagination sera générée ici -->
+      </div>
+
+      <!-- Search History -->
+      <div class="search-history">
+        <div class="history-header">
+          <h3>
+            <i class="fas fa-history"></i>
+            Vos recherches récentes
+          </h3>
+          <a href="#" class="clear-history" id="clearHistory">Effacer l'historique</a>
+        </div>
+        <div class="history-items" id="historyItems">
+          <!-- L'historique sera chargé ici -->
+        </div>
+      </div>
+
+      <!-- Map Preview -->
+      <div class="map-preview" id="mapPreview">
+        <div class="map-header">
+          <h3>
+            <i class="fas fa-map"></i>
+            Vue sur la carte
+          </h3>
+          <button class="map-toggle" id="toggleMap">
+            <i class="fas fa-expand-alt"></i>
+            Plein écran
+          </button>
+        </div>
+        <div class="map-container">
+          <div class="map-placeholder">
+            <div class="map-placeholder-content">
+              <i class="fas fa-map-marked-alt"></i>
+              <p>Activez la vue carte pour voir les trajets sur une carte interactive</p>
+              <button class="btn btn-primary" style="margin-top: 16px;" id="activateMap">
+                <i class="fas fa-map"></i>
+                Activer la carte
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="blablacar-footer">
+    <!-- Footer wave et contenu comme dans index.html -->
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/navigation.js"></script>
+  <script src="../js/auth-guard.js"></script>
+
+  <script>
+    // Données de démonstration pour les trajets
+    const sampleRides = [
+      {
+        id: 1,
+        departure: "Casablanca",
+        departureDetail: "Place Mohammed V",
+        arrival: "Marrakech",
+        arrivalDetail: "Place Jemaa el-Fna",
+        date: "2024-03-20",
+        time: "08:30",
+        duration: "3h30",
+        price: 120,
+        seats: 3,
+        driver: {
+          name: "Karim El Fassi",
+          avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80",
+          rating: 4.9,
+          trips: 142,
+          responseRate: 98
+        },
+        features: ["Climatisation", "Wi-Fi", "Bagages", "Non-fumeur"],
+        instantBooking: true,
+        featured: true,
+        rating: 4.9
+      },
+      {
+        id: 2,
+        departure: "Rabat",
+        departureDetail: "Gare Rabat-Ville",
+        arrival: "Tanger",
+        arrivalDetail: "Gare Tanger-Ville",
+        date: "2024-03-21",
+        time: "14:00",
+        duration: "3h00",
+        price: 150,
+        seats: 2,
+        driver: {
+          name: "Salma Bennani",
+          avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80",
+          rating: 4.8,
+          trips: 89,
+          responseRate: 95
+        },
+        features: ["Climatisation", "Bagages", "Animaux acceptés"],
+        instantBooking: true,
+        womenOnly: true,
+        rating: 4.8
+      },
+      {
+        id: 3,
+        departure: "Fès",
+        departureDetail: "Bab Bou Jeloud",
+        arrival: "Agadir",
+        arrivalDetail: "Aéroport Agadir",
+        date: "2024-03-22",
+        time: "09:00",
+        duration: "6h00",
+        price: 200,
+        seats: 4,
+        driver: {
+          name: "Mehdi Cherkaoui",
+          avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80",
+          rating: 4.7,
+          trips: 56,
+          responseRate: 100
+        },
+        features: ["Climatisation", "Espace bagages", "Prise USB"],
+        instantBooking: false,
+        ecoFriendly: true,
+        rating: 4.7
+      },
+      {
+        id: 4,
+        departure: "Marrakech",
+        departureDetail: "Aéroport Marrakech-Ménara",
+        arrival: "Essaouira",
+        arrivalDetail: "Port d'Essaouira",
+        date: "2024-03-23",
+        time: "10:30",
+        duration: "2h30",
+        price: 90,
+        seats: 1,
+        driver: {
+          name: "Hassan Alami",
+          avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80",
+          rating: 5.0,
+          trips: 203,
+          responseRate: 99
+        },
+        features: ["Climatisation", "Wi-Fi", "Eau offerte"],
+        instantBooking: true,
+        verified: true,
+        rating: 5.0
+      },
+      {
+        id: 5,
+        departure: "Tanger",
+        departureDetail: "Port Tanger Med",
+        arrival: "Casablanca",
+        arrivalDetail: "Aéroport Mohammed V",
+        date: "2024-03-24",
+        time: "16:00",
+        duration: "4h00",
+        price: 180,
+        seats: 3,
+        driver: {
+          name: "Fatima Zahra",
+          avatar: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=200&q=80",
+          rating: 4.6,
+          trips: 75,
+          responseRate: 92
+        },
+        features: ["Climatisation", "Bagages", "Femmes uniquement"],
+        instantBooking: false,
+        womenOnly: true,
+        rating: 4.6
+      }
+    ];
+
+    // État de l'application
+    let currentRides = [...sampleRides];
+    let currentFilter = 'all';
+    let currentSort = 'recommended';
+    let currentPage = 1;
+    const ridesPerPage = 10;
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', () => {
+      // Charger les paramètres de recherche depuis l'URL
+      loadSearchParams();
+      
+      // Initialiser l'authentification
+      initializeAuth();
+      
+      // Initialiser les événements
+      initializeEvents();
+      
+      // Charger les trajets
+      loadRides();
+      
+      // Charger l'historique
+      loadSearchHistory();
+      
+      // Cacher les squelettes de chargement
+      document.getElementById('loadingSkeletons').style.display = 'none';
+    });
+
+    // Charger les paramètres de recherche depuis l'URL
+    function loadSearchParams() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const departure = urlParams.get('departure');
+      const arrival = urlParams.get('arrival');
+      const date = urlParams.get('date');
+      
+      if (departure) {
+        document.getElementById('departure').value = departure;
+      }
+      
+      if (arrival) {
+        document.getElementById('arrival').value = arrival;
+      }
+      
+      if (date) {
+        document.getElementById('date').value = date;
+      } else {
+        // Date par défaut : aujourd'hui
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('date').value = today;
+        document.getElementById('date').min = today;
+      }
+    }
+
+    // Initialiser l'authentification
+    function initializeAuth() {
+      const token = localStorage.getItem('token');
+      const authSection = document.getElementById('authSection');
+      
+      if (authSection) {
+        if (token) {
+          // Utilisateur connecté
+          authSection.innerHTML = `
+            <div class="user-menu">
+              <div class="user-avatar">
+                <i class="fas fa-user"></i>
+              </div>
+              <div class="dropdown-menu">
+                <a href="profile.html" class="dropdown-item">
+                  <i class="fas fa-user-circle"></i>
+                  Mon profil
+                </a>
+                <a href="bookings.html" class="dropdown-item">
+                  <i class="fas fa-ticket-alt"></i>
+                  Mes réservations
+                </a>
+                <a href="publish.html" class="dropdown-item">
+                  <i class="fas fa-plus-circle"></i>
+                  Publier un trajet
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item" id="logoutBtn">
+                  <i class="fas fa-sign-out-alt"></i>
+                  Déconnexion
+                </a>
+              </div>
+            </div>
+          `;
+          
+          // Déconnexion
+          const logoutBtn = document.getElementById('logoutBtn');
+          if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+              e.preventDefault();
+              localStorage.clear();
+              window.location.href = 'index.html';
+            });
+          }
+        } else {
+          // Non connecté
+          authSection.innerHTML = `
+            <div class="auth-buttons">
+              <a href="login.html" class="btn btn-outline">
+                <i class="fas fa-sign-in-alt"></i>
+                Connexion
+              </a>
+              <a href="signup.html" class="btn btn-primary">
+                <i class="fas fa-user-plus"></i>
+                Inscription
+              </a>
+            </div>
+          `;
+        }
+      }
+      
+      // Menu mobile
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mainNav = document.querySelector('.main-nav');
+      
+      mobileMenuBtn.addEventListener('click', () => {
+        mainNav.classList.toggle('show');
+        mobileMenuBtn.innerHTML = mainNav.classList.contains('show') 
+          ? '<i class="fas fa-times"></i>' 
+          : '<i class="fas fa-bars"></i>';
+      });
+    }
+
+    // Initialiser les événements
+    function initializeEvents() {
+      // Formulaire de recherche
+      const searchForm = document.getElementById('searchForm');
+      searchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        performSearch();
+      });
+
+      // Filtres rapides
+      document.querySelectorAll('.quick-filter').forEach(filter => {
+        filter.addEventListener('click', () => {
+          document.querySelectorAll('.quick-filter').forEach(f => {
+            f.classList.remove('active');
+          });
+          filter.classList.add('active');
+          currentFilter = filter.getAttribute('data-filter');
+          loadRides();
+        });
+      });
+
+      // Tri
+      const sortSelect = document.getElementById('sortSelect');
+      sortSelect.addEventListener('change', () => {
+        currentSort = sortSelect.value;
+        loadRides();
+      });
+
+      // Filtres avancés
+      const showAdvanced = document.getElementById('showAdvanced');
+      const closeAdvanced = document.getElementById('closeAdvanced');
+      const advancedFilters = document.getElementById('advancedFilters');
+      
+      showAdvanced.addEventListener('click', () => {
+        advancedFilters.classList.add('show');
+        showAdvanced.style.display = 'none';
+      });
+      
+      closeAdvanced.addEventListener('click', () => {
+        advancedFilters.classList.remove('show');
+        showAdvanced.style.display = 'block';
+      });
+      
+      // Options avancées
+      document.querySelectorAll('.advanced-option').forEach(option => {
+        option.addEventListener('click', () => {
+          option.classList.toggle('active');
+          // Ici, vous implémenteriez la logique pour chaque filtre
+        });
+      });
+
+      // Sauvegarder la recherche
+      const saveSearchBtn = document.getElementById('saveSearchBtn');
+      saveSearchBtn.addEventListener('click', () => {
+        saveSearchBtn.innerHTML = '<i class="fas fa-check"></i> Alertes activées';
+        saveSearchBtn.style.background = 'var(--blablacar-green)';
+        saveSearchBtn.style.borderColor = 'var(--blablacar-green)';
+        saveSearchBtn.style.color = 'var(--white)';
+        
+        // Afficher une notification
+        showNotification('Alertes activées ! Vous recevrez des notifications pour les nouveaux trajets.');
+      });
+
+      // Effacer l'historique
+      const clearHistory = document.getElementById('clearHistory');
+      clearHistory.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (confirm('Voulez-vous vraiment effacer tout votre historique de recherche ?')) {
+          localStorage.removeItem('searchHistory');
+          document.getElementById('historyItems').innerHTML = '';
+          showNotification('Historique effacé avec succès.');
+        }
+      });
+
+      // Modifier la recherche
+      const modifySearch = document.getElementById('modifySearch');
+      if (modifySearch) {
+        modifySearch.addEventListener('click', () => {
+          document.querySelector('.search-box').scrollIntoView({
+            behavior: 'smooth'
+          });
+        });
+      }
+
+      // Carte
+      const activateMap = document.getElementById('activateMap');
+      const toggleMap = document.getElementById('toggleMap');
+      
+      if (activateMap) {
+        activateMap.addEventListener('click', () => {
+          activateMap.innerHTML = '<i class="fas fa-sync fa-spin"></i> Chargement...';
+          setTimeout(() => {
+            // Simuler le chargement de la carte
+            activateMap.style.display = 'none';
+            const mapPlaceholder = document.querySelector('.map-placeholder');
+            mapPlaceholder.innerHTML = `
+              <div class="map-active">
+                <i class="fas fa-map-marked-alt" style="font-size: 3rem; color: var(--blablacar-blue); margin-bottom: 16px;"></i>
+                <p style="color: var(--blablacar-gray-700);">Carte interactive activée</p>
+                <p style="color: var(--blablacar-gray-600); font-size: 0.9rem;">Les trajets sont affichés sur la carte</p>
+              </div>
+            `;
+          }, 1500);
+        });
+      }
+      
+      if (toggleMap) {
+        toggleMap.addEventListener('click', () => {
+          const isFullscreen = toggleMap.innerHTML.includes('Réduire');
+          if (isFullscreen) {
+            toggleMap.innerHTML = '<i class="fas fa-expand-alt"></i> Plein écran';
+            document.getElementById('mapPreview').style.position = 'static';
+          } else {
+            toggleMap.innerHTML = '<i class="fas fa-compress-alt"></i> Réduire';
+            document.getElementById('mapPreview').style.position = 'fixed';
+            document.getElementById('mapPreview').style.top = '0';
+            document.getElementById('mapPreview').style.left = '0';
+            document.getElementById('mapPreview').style.right = '0';
+            document.getElementById('mapPreview').style.bottom = '0';
+            document.getElementById('mapPreview').style.zIndex = '10000';
+            document.getElementById('mapPreview').style.borderRadius = '0';
+          }
+        });
+      }
+
+      // Sélecteurs de villes
+      setupCitySelectors();
+      
+      // Définir la date minimale (aujourd'hui)
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('date');
+      if (dateInput) {
+        dateInput.min = today;
+        if (!dateInput.value) {
+          dateInput.value = today;
+        }
+      }
+    }
+
+    // Configurer l'auto-complétion
+    function setupAutocomplete() {
+      const moroccanCities = [
+        'Casablanca', 'Rabat', 'Marrakech', 'Fès', 'Tanger', 'Agadir', 'Meknès', 'Oujda',
+        'Kenitra', 'Tétouan', 'Safi', 'Mohammédia', 'Khouribga', 'El Jadida', 'Nador',
+        'Settat', 'Berrechid', 'Kénitra', 'Témara', 'Skhirat', 'Larache', 'Ksar El Kebir',
+        'Guelmim', 'Berkane', 'Taourirt', 'Fquih Ben Salah', 'Dakhla', 'Laâyoune', 'Tiznit'
+      ];
+
+      // Liste complète des villes marocaines
+      const moroccanCities = [
+        'Agadir', 'Al Hoceima', 'Azrou', 'Beni Mellal', 'Berkane', 'Berrechid', 
+        'Casablanca', 'Chefchaouen', 'Dakhla', 'El Jadida', 'Errachidia', 
+        'Essaouira', 'Fès', 'Fquih Ben Salah', 'Guelmim', 'Ifrane', 'Kenitra', 
+        'Khouribga', 'Ksar El Kebir', 'Laâyoune', 'Larache', 'Marrakech', 
+        'Meknès', 'Mohammédia', 'Nador', 'Ouarzazate', 'Oujda', 'Rabat', 
+        'Safi', 'Settat', 'Skhirat', 'Tanger', 'Taza', 'Témara', 'Tétouan', 
+        'Tiznit', 'Taourirt', 'Taroudant', 'Taza', 'Tiflet', 'Youssoufia'
+      ].sort();
+      
+      function setupCitySelector(inputId, dropdownId, searchId, listId) {
+        const wrapper = document.querySelector(`#${inputId}`).closest('.city-select-wrapper');
+        const input = document.getElementById(inputId);
+        const dropdown = document.getElementById(dropdownId);
+        const searchInput = document.getElementById(searchId);
+        const cityList = document.getElementById(listId);
+        
+        // Remplir la liste initiale
+        function populateCities(filter = '') {
+          cityList.innerHTML = '';
+          const filtered = moroccanCities.filter(city => 
+            city.toLowerCase().includes(filter.toLowerCase())
+          );
+          
+          if (filtered.length === 0) {
+            cityList.innerHTML = '<div style="padding: 20px; text-align: center; color: var(--blablacar-gray-500);">Aucune ville trouvée</div>';
+            return;
+          }
+          
+          filtered.forEach(city => {
+            const item = document.createElement('div');
+            item.className = 'city-item';
+            item.innerHTML = `<i class="fas fa-map-marker-alt"></i><span>${city}</span>`;
+            item.addEventListener('click', () => {
+              input.value = city;
+              wrapper.classList.remove('active');
+              searchInput.value = '';
+              populateCities('');
+            });
+            cityList.appendChild(item);
+          });
+        }
+        
+        // Ouvrir/fermer le dropdown
+        input.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isActive = wrapper.classList.contains('active');
+          document.querySelectorAll('.city-select-wrapper').forEach(w => w.classList.remove('active'));
+          if (!isActive) {
+            wrapper.classList.add('active');
+            searchInput.focus();
+          }
+        });
+        
+        // Recherche dans la liste
+        searchInput.addEventListener('input', (e) => {
+          populateCities(e.target.value);
+        });
+        
+        // Fermer en cliquant ailleurs
+        document.addEventListener('click', (e) => {
+          if (!wrapper.contains(e.target)) {
+            wrapper.classList.remove('active');
+          }
+        });
+        
+        // Initialiser la liste
+        populateCities('');
+      }
+      
+      setupCitySelector('departure', 'departureDropdown', 'departureSearch', 'departureCityList');
+      setupCitySelector('arrival', 'arrivalDropdown', 'arrivalSearch', 'arrivalCityList');
+    }
+
+    // Effectuer une recherche
+    function performSearch() {
+      const departure = document.getElementById('departure').value.trim();
+      const arrival = document.getElementById('arrival').value.trim();
+      const date = document.getElementById('date').value;
+      const passengers = document.getElementById('passengers').value;
+      
+      if (!departure || !arrival) {
+        showNotification('Veuillez saisir une ville de départ et une destination.', 'warning');
+        return;
+      }
+      
+      // Sauvegarder dans l'historique
+      saveToHistory(departure, arrival, date);
+      
+      // Mettre à jour l'étape de progression
+      document.getElementById('step1').classList.add('completed');
+      document.getElementById('step2').classList.add('active');
+      
+      // Simuler le chargement
+      document.getElementById('loadingSkeletons').style.display = 'grid';
+      document.getElementById('resultsGrid').innerHTML = '';
+      
+      // Simuler une recherche
+      setTimeout(() => {
+        loadRides();
+        document.getElementById('loadingSkeletons').style.display = 'none';
+      }, 1000);
+    }
+
+    // Charger les trajets
+    function loadRides() {
+      let filteredRides = [...currentRides];
+      
+      // Appliquer les filtres
+      switch (currentFilter) {
+        case 'instant':
+          filteredRides = filteredRides.filter(ride => ride.instantBooking);
+          break;
+        case 'verified':
+          filteredRides = filteredRides.filter(ride => ride.verified);
+          break;
+        case 'women':
+          filteredRides = filteredRides.filter(ride => ride.womenOnly);
+          break;
+        case 'eco':
+          filteredRides = filteredRides.filter(ride => ride.ecoFriendly);
+          break;
+      }
+      
+      // Appliquer le tri
+      switch (currentSort) {
+        case 'price_asc':
+          filteredRides.sort((a, b) => a.price - b.price);
+          break;
+        case 'price_desc':
+          filteredRides.sort((a, b) => b.price - a.price);
+          break;
+        case 'departure_asc':
+          filteredRides.sort((a, b) => a.time.localeCompare(b.time));
+          break;
+        case 'rating_desc':
+          filteredRides.sort((a, b) => b.rating - a.rating);
+          break;
+        case 'seats_desc':
+          filteredRides.sort((a, b) => b.seats - a.seats);
+          break;
+      }
+      
+      // Mettre à jour le compteur
+      const resultsCount = document.getElementById('resultsCount');
+      resultsCount.textContent = filteredRides.length;
+      
+      // Afficher ou cacher le message "aucun résultat"
+      const noResults = document.getElementById('noResults');
+      if (filteredRides.length === 0) {
+        noResults.style.display = 'block';
+        document.getElementById('resultsGrid').innerHTML = '';
+        document.getElementById('pagination').style.display = 'none';
+        return;
+      } else {
+        noResults.style.display = 'none';
+      }
+      
+      // Calculer la pagination
+      const totalPages = Math.ceil(filteredRides.length / ridesPerPage);
+      const startIndex = (currentPage - 1) * ridesPerPage;
+      const endIndex = startIndex + ridesPerPage;
+      const pageRides = filteredRides.slice(startIndex, endIndex);
+      
+      // Afficher les trajets
+      displayRides(pageRides);
+      
+      // Afficher la pagination si nécessaire
+      if (totalPages > 1) {
+        displayPagination(totalPages);
+        document.getElementById('pagination').style.display = 'flex';
+      } else {
+        document.getElementById('pagination').style.display = 'none';
+      }
+    }
+
+    // Afficher les trajets
+    function displayRides(rides) {
+      const resultsGrid = document.getElementById('resultsGrid');
+      resultsGrid.innerHTML = '';
+      
+      rides.forEach(ride => {
+        const rideCard = createRideCard(ride);
+        resultsGrid.appendChild(rideCard);
+      });
+    }
+
+    // Créer une carte de trajet
+    function createRideCard(ride) {
+      const card = document.createElement('div');
+      card.className = 'ride-card';
+      
+      if (ride.featured) {
+        card.classList.add('featured');
+      }
+      
+      if (ride.instantBooking) {
+        card.classList.add('instant');
+      }
+      
+      // Badges
+      let badges = '';
+      if (ride.featured) {
+        badges += `<div class="ride-badge badge-featured">Recommandé</div>`;
+      }
+      if (ride.instantBooking) {
+        badges += `<div class="ride-badge badge-instant">Résa instantanée</div>`;
+      }
+      if (ride.womenOnly) {
+        badges += `<div class="ride-badge" style="background: rgba(255, 107, 139, 0.1); color: var(--blablacar-pink);">Femmes uniquement</div>`;
+      }
+      
+      // Fonctionnalités
+      const features = ride.features.map(feature => 
+        `<div class="feature-tag"><i class="fas fa-check"></i> ${feature}</div>`
+      ).join('');
+      
+      // Étoiles de notation
+      const stars = Array(5).fill().map((_, i) => 
+        `<i class="fas fa-star${i < Math.floor(ride.driver.rating) ? '' : i < ride.driver.rating ? '-half-alt' : ''}"></i>`
+      ).join('');
+      
+      card.innerHTML = `
+        ${badges}
+        
+        <div class="ride-header">
+          <div class="ride-price">
+            ${ride.price} DH
+            <small>par place</small>
+          </div>
+          <div class="ride-meta">
+            <div class="meta-item">
+              <i class="fas fa-calendar"></i>
+              ${new Date(ride.date).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-clock"></i>
+              ${ride.time}
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-users"></i>
+              ${ride.seats} place${ride.seats > 1 ? 's' : ''} disponible${ride.seats > 1 ? 's' : ''}
+            </div>
+          </div>
+        </div>
+        
+        <div class="ride-details">
+          <div class="departure-info">
+            <div class="location-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="location-details">
+              <h4>${ride.departure}</h4>
+              <p>${ride.departureDetail}</p>
+            </div>
+          </div>
+          
+          <div class="ride-route">
+            <div class="route-line"></div>
+            <div class="route-duration">
+              <i class="fas fa-clock"></i>
+              ${ride.duration}
+            </div>
+          </div>
+          
+          <div class="arrival-info">
+            <div class="location-icon">
+              <i class="fas fa-flag-checkered"></i>
+            </div>
+            <div class="location-details">
+              <h4>${ride.arrival}</h4>
+              <p>${ride.arrivalDetail}</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="ride-driver">
+          <img src="${ride.driver.avatar}" alt="${ride.driver.name}" class="driver-avatar">
+          <div class="driver-info">
+            <h4>${ride.driver.name}</h4>
+            <div class="driver-rating">
+              ${stars}
+              <span>${ride.driver.rating}</span>
+            </div>
+            <div class="driver-stats">
+              <div class="driver-stat">
+                <i class="fas fa-road"></i>
+                ${ride.driver.trips} trajets
+              </div>
+              <div class="driver-stat">
+                <i class="fas fa-comment-alt"></i>
+                ${ride.driver.responseRate}% réponse
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="ride-features">
+          ${features}
+        </div>
+        
+        <div class="ride-footer">
+          <div class="seats-available">
+            <span class="seats-count">${ride.seats} place${ride.seats > 1 ? 's' : ''}</span>
+            <span class="seats-label">disponible${ride.seats > 1 ? 's' : ''}</span>
+          </div>
+          <button class="book-btn ${ride.instantBooking ? 'instant' : ''}" data-ride-id="${ride.id}">
+            <i class="fas fa-ticket-alt"></i>
+            ${ride.instantBooking ? 'Réserver maintenant' : 'Voir les disponibilités'}
+          </button>
+        </div>
+      `;
+      
+      // Ajouter l'événement de réservation
+      const bookBtn = card.querySelector('.book-btn');
+      bookBtn.addEventListener('click', () => {
+        bookRide(ride.id);
+      });
+      
+      return card;
+    }
+
+    // Afficher la pagination
+    function displayPagination(totalPages) {
+      const pagination = document.getElementById('pagination');
+      pagination.innerHTML = '';
+      
+      // Bouton précédent
+      const prevBtn = document.createElement('button');
+      prevBtn.className = 'pagination-btn';
+      prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage--;
+          loadRides();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+      pagination.appendChild(prevBtn);
+      
+      // Pages
+      const maxVisiblePages = 5;
+      let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+      let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+      
+      if (endPage - startPage + 1 < maxVisiblePages) {
+        startPage = Math.max(1, endPage - maxVisiblePages + 1);
+      }
+      
+      for (let i = startPage; i <= endPage; i++) {
+        const pageBtn = document.createElement('button');
+        pageBtn.className = `pagination-btn ${i === currentPage ? 'active' : ''}`;
+        pageBtn.textContent = i;
+        pageBtn.addEventListener('click', () => {
+          currentPage = i;
+          loadRides();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        pagination.appendChild(pageBtn);
+      }
+      
+      // Points de suspension si nécessaire
+      if (endPage < totalPages) {
+        const dots = document.createElement('span');
+        dots.className = 'pagination-dots';
+        dots.textContent = '...';
+        pagination.appendChild(dots);
+        
+        const lastBtn = document.createElement('button');
+        lastBtn.className = 'pagination-btn';
+        lastBtn.textContent = totalPages;
+        lastBtn.addEventListener('click', () => {
+          currentPage = totalPages;
+          loadRides();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        pagination.appendChild(lastBtn);
+      }
+      
+      // Bouton suivant
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'pagination-btn';
+      nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.addEventListener('click', () => {
+        if (currentPage < totalPages) {
+          currentPage++;
+          loadRides();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+      pagination.appendChild(nextBtn);
+    }
+
+    // Réserver un trajet
+    function bookRide(rideId) {
+      const ride = sampleRides.find(r => r.id === rideId);
+      if (!ride) return;
+      
+      // Vérifier si l'utilisateur est connecté
+      const token = localStorage.getItem('token');
+      if (!token) {
+        showNotification('Veuillez vous connecter pour réserver un trajet.', 'warning');
+        setTimeout(() => {
+          window.location.href = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+        }, 1500);
+        return;
+      }
+      
+      // Mettre à jour l'étape de progression
+      document.getElementById('step2').classList.add('completed');
+      document.getElementById('step3').classList.add('active');
+      
+      // Simuler la réservation
+      const bookBtn = document.querySelector(`.book-btn[data-ride-id="${rideId}"]`);
+      const originalText = bookBtn.innerHTML;
+      
+      bookBtn.disabled = true;
+      bookBtn.innerHTML = '<span class="loader"></span> Réservation...';
+      
+      setTimeout(() => {
+        bookBtn.innerHTML = '<i class="fas fa-check"></i> Réservé !';
+        bookBtn.style.background = 'var(--blablacar-green)';
+        
+        // Afficher une notification
+        showNotification(`Réservation confirmée ! Vous allez voyager avec ${ride.driver.name}.`, 'success');
+        
+        // Rediriger vers la page de confirmation
+        setTimeout(() => {
+          window.location.href = `booking-confirmation.html?rideId=${rideId}`;
+        }, 2000);
+      }, 1500);
+    }
+
+    // Sauvegarder dans l'historique
+    function saveToHistory(departure, arrival, date) {
+      let history = JSON.parse(localStorage.getItem('searchHistory') || '[]');
+      
+      // Ajouter la nouvelle recherche
+      history.unshift({
+        departure,
+        arrival,
+        date,
+        timestamp: new Date().toISOString()
+      });
+      
+      // Garder seulement les 10 dernières recherches
+      history = history.slice(0, 10);
+      
+      localStorage.setItem('searchHistory', JSON.stringify(history));
+      loadSearchHistory();
+    }
+
+    // Charger l'historique
+    function loadSearchHistory() {
+      const history = JSON.parse(localStorage.getItem('searchHistory') || '[]');
+      const historyItems = document.getElementById('historyItems');
+      
+      if (history.length === 0) {
+        historyItems.innerHTML = `
+          <div class="history-item" style="text-align: center; color: var(--blablacar-gray-600);">
+            <i class="fas fa-history" style="font-size: 2rem; margin-bottom: 12px; opacity: 0.5;"></i>
+            <p>Aucune recherche récente</p>
+          </div>
+        `;
+        return;
+      }
+      
+      historyItems.innerHTML = history.map(item => `
+        <div class="history-item" data-departure="${item.departure}" data-arrival="${item.arrival}" data-date="${item.date}">
+          <div class="history-route">
+            ${item.departure} → ${item.arrival}
+          </div>
+          <div class="history-details">
+            <span>${new Date(item.date).toLocaleDateString('fr-FR')}</span>
+            <span>${new Date(item.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>
+          </div>
+        </div>
+      `).join('');
+      
+      // Ajouter les événements de clic
+      document.querySelectorAll('.history-item').forEach(item => {
+        item.addEventListener('click', () => {
+          const departure = item.getAttribute('data-departure');
+          const arrival = item.getAttribute('data-arrival');
+          const date = item.getAttribute('data-date');
+          
+          document.getElementById('departure').value = departure;
+          document.getElementById('arrival').value = arrival;
+          document.getElementById('date').value = date;
+          
+          performSearch();
+        });
+      });
+    }
+
+    // Afficher une notification
+    function showNotification(message, type = 'info') {
+      // Créer la notification
+      const notification = document.createElement('div');
+      notification.className = `notification notification-${type}`;
+      notification.innerHTML = `
+        <div class="notification-content">
+          <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+          <span>${message}</span>
+        </div>
+        <button class="notification-close">
+          <i class="fas fa-times"></i>
+        </button>
+      `;
+      
+      // Styles de la notification
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        padding: 16px 24px;
+        box-shadow: var(--shadow-xl);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        z-index: 9999;
+        min-width: 300px;
+        max-width: 400px;
+        animation: slideInRight 0.3s ease-out;
+        border-left: 4px solid ${type === 'success' ? 'var(--blablacar-green)' : type === 'warning' ? 'var(--blablacar-orange)' : 'var(--blablacar-blue)'};
+      `;
+      
+      // Styles du contenu
+      const content = notification.querySelector('.notification-content');
+      content.style.cssText = `
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+      `;
+      
+      content.querySelector('i').style.cssText = `
+        color: ${type === 'success' ? 'var(--blablacar-green)' : type === 'warning' ? 'var(--blablacar-orange)' : 'var(--blablacar-blue)'};
+        font-size: 1.2rem;
+      `;
+      
+      content.querySelector('span').style.cssText = `
+        color: var(--blablacar-gray-800);
+        font-weight: 500;
+      `;
+      
+      // Bouton de fermeture
+      const closeBtn = notification.querySelector('.notification-close');
+      closeBtn.style.cssText = `
+        background: none;
+        border: none;
+        color: var(--blablacar-gray-500);
+        cursor: pointer;
+        padding: 4px;
+        border-radius: var(--radius-sm);
+        transition: all var(--transition-fast);
+      `;
+      
+      closeBtn.addEventListener('mouseenter', () => {
+        closeBtn.style.background = 'var(--blablacar-gray-100)';
+      });
+      
+      closeBtn.addEventListener('mouseleave', () => {
+        closeBtn.style.background = 'none';
+      });
+      
+      closeBtn.addEventListener('click', () => {
+        notification.style.animation = 'slideOutRight 0.3s ease-out';
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.parentNode.removeChild(notification);
+          }
+        }, 300);
+      });
+      
+      // Ajouter à la page
+      document.body.appendChild(notification);
+      
+      // Supprimer automatiquement après 5 secondes
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.style.animation = 'slideOutRight 0.3s ease-out';
+          setTimeout(() => {
+            if (notification.parentNode) {
+              notification.parentNode.removeChild(notification);
+            }
+          }, 300);
+        }
+      }, 5000);
+      
+      // Animation CSS
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes slideInRight {
+          from {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+        
+        @keyframes slideOutRight {
+          from {
+            transform: translateX(0);
+            opacity: 1;
+          }
+          to {
+            transform: translateX(100%);
+            opacity: 0;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+  </script>
+</body>
+</html>

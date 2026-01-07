@@ -1,0 +1,1118 @@
+/* booking.css - PAGE DES RÉSERVATIONS PREMIUM */
+.booking-container {
+  padding: 80px 0;
+  background: linear-gradient(180deg, 
+    var(--blablacar-gray-50) 0%, 
+    var(--white) 100%);
+  min-height: calc(100vh - 200px);
+  position: relative;
+}
+
+.booking-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 300px;
+  background: linear-gradient(135deg, 
+    rgba(0, 175, 245, 0.05) 0%, 
+    transparent 100%);
+  z-index: 0;
+}
+
+.booking-main {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* En-tête */
+.booking-header {
+  margin-bottom: 60px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.booking-header h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: var(--blablacar-dark);
+  margin-bottom: 16px;
+  line-height: 1.2;
+  background: linear-gradient(135deg, 
+    var(--blablacar-blue), 
+    var(--blablacar-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 40px;
+  padding: 24px;
+  background: var(--white);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--blablacar-gray-200);
+}
+
+.user-avatar {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, 
+    var(--blablacar-blue), 
+    var(--blablacar-green));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.8rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+}
+
+.user-details h3 {
+  font-size: 1.5rem;
+  color: var(--blablacar-dark);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.user-stats {
+  display: flex;
+  gap: 32px;
+}
+
+.user-stat {
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--blablacar-blue);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--blablacar-gray-600);
+  margin-top: 4px;
+}
+
+/* Filtres */
+.booking-filters {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.filter-btn {
+  padding: 14px 32px;
+  background: var(--white);
+  border: 2px solid var(--blablacar-gray-300);
+  border-radius: var(--radius-full);
+  color: var(--blablacar-gray-700);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-btn:hover {
+  border-color: var(--blablacar-blue);
+  color: var(--blablacar-blue);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.filter-btn.active {
+  background: var(--blablacar-blue);
+  border-color: var(--blablacar-blue);
+  color: var(--white);
+  box-shadow: var(--shadow-blue);
+}
+
+.filter-btn i {
+  font-size: 1.1rem;
+}
+
+/* Statistiques de réservation */
+.booking-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius-2xl);
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--blablacar-gray-200);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, 
+    var(--blablacar-blue), 
+    var(--blablacar-green));
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.stat-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  background: var(--blablacar-blue-light);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: var(--blablacar-blue);
+  font-size: 1.8rem;
+  transition: transform var(--transition-normal);
+}
+
+.stat-card:hover .stat-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.stat-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--blablacar-dark);
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.stat-label {
+  color: var(--blablacar-gray-600);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Liste des réservations */
+.bookings-list {
+  background: var(--white);
+  border-radius: var(--radius-2xl);
+  padding: 40px;
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid var(--blablacar-gray-200);
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.bookings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--blablacar-gray-200);
+}
+
+.bookings-header h2 {
+  font-size: 2rem;
+  color: var(--blablacar-dark);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bookings-header h2 i {
+  color: var(--blablacar-blue);
+  font-size: 1.8rem;
+}
+
+.bookings-count {
+  font-size: 1.1rem;
+  color: var(--blablacar-gray-700);
+}
+
+.bookings-count strong {
+  color: var(--blablacar-blue);
+  font-weight: 800;
+}
+
+/* Carte de réservation premium */
+.booking-card {
+  background: var(--white);
+  border-radius: var(--radius-2xl);
+  padding: 40px;
+  margin-bottom: 24px;
+  border: 1px solid var(--blablacar-gray-200);
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.booking-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--blablacar-blue);
+}
+
+.booking-card.pending {
+  border-left: 6px solid var(--blablacar-orange);
+}
+
+.booking-card.confirmed {
+  border-left: 6px solid var(--blablacar-green);
+}
+
+.booking-card.cancelled {
+  border-left: 6px solid #F56565;
+  opacity: 0.8;
+}
+
+.booking-card.completed {
+  border-left: 6px solid var(--blablacar-blue);
+}
+
+.booking-badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 2;
+}
+
+.badge-pending {
+  background: rgba(255, 122, 0, 0.1);
+  color: var(--blablacar-orange);
+}
+
+.badge-confirmed {
+  background: rgba(0, 210, 184, 0.1);
+  color: var(--blablacar-green);
+}
+
+.badge-cancelled {
+  background: rgba(245, 101, 101, 0.1);
+  color: #F56565;
+}
+
+.badge-completed {
+  background: rgba(0, 175, 245, 0.1);
+  color: var(--blablacar-blue);
+}
+
+.booking-content {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+
+.route-info {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 300px;
+}
+
+.route-icon {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, 
+    var(--blablacar-blue), 
+    var(--blablacar-green));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-md);
+}
+
+.route-details h4 {
+  font-size: 1.4rem;
+  color: var(--blablacar-dark);
+  margin-bottom: 8px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.route-details p {
+  color: var(--blablacar-gray-600);
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.route-details p i {
+  color: var(--blablacar-blue);
+  font-size: 1rem;
+}
+
+.booking-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 0 40px;
+  border-left: 1px solid var(--blablacar-gray-200);
+  border-right: 1px solid var(--blablacar-gray-200);
+}
+
+.meta-item {
+  text-align: center;
+}
+
+.meta-label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--blablacar-gray-600);
+  margin-bottom: 8px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.meta-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--blablacar-dark);
+}
+
+.meta-value.price {
+  font-size: 1.8rem;
+  color: var(--blablacar-blue);
+  font-weight: 800;
+}
+
+.booking-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 180px;
+}
+
+.action-btn {
+  padding: 14px 24px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.95rem;
+}
+
+.action-btn.view {
+  background: var(--blablacar-blue);
+  border-color: var(--blablacar-blue);
+  color: var(--white);
+}
+
+.action-btn.view:hover {
+  background: var(--blablacar-blue-dark);
+  border-color: var(--blablacar-blue-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-blue);
+}
+
+.action-btn.cancel {
+  background: transparent;
+  border-color: #F56565;
+  color: #F56565;
+}
+
+.action-btn.cancel:hover {
+  background: #F56565;
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.action-btn.rate {
+  background: transparent;
+  border-color: var(--blablacar-green);
+  color: var(--blablacar-green);
+}
+
+.action-btn.rate:hover {
+  background: var(--blablacar-green);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.action-btn.chat {
+  background: transparent;
+  border-color: var(--blablacar-orange);
+  color: var(--blablacar-orange);
+}
+
+.action-btn.chat:hover {
+  background: var(--blablacar-orange);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Aucune réservation */
+.no-bookings {
+  text-align: center;
+  padding: 80px 40px;
+}
+
+.no-bookings-icon {
+  font-size: 5rem;
+  color: var(--blablacar-gray-300);
+  margin-bottom: 32px;
+}
+
+.no-bookings h3 {
+  font-size: 2rem;
+  color: var(--blablacar-dark);
+  margin-bottom: 16px;
+}
+
+.no-bookings p {
+  font-size: 1.1rem;
+  color: var(--blablacar-gray-600);
+  max-width: 500px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+/* Calendrier des réservations */
+.booking-calendar {
+  background: var(--white);
+  border-radius: var(--radius-2xl);
+  padding: 40px;
+  margin-top: 60px;
+  box-shadow: var(--shadow-2xl);
+  border: 1px solid var(--blablacar-gray-200);
+  animation: fadeInUp 0.8s ease-out 0.8s both;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.calendar-header h3 {
+  font-size: 1.8rem;
+  color: var(--blablacar-dark);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.calendar-header h3 i {
+  color: var(--blablacar-blue);
+  font-size: 1.5rem;
+}
+
+.calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.calendar-nav button {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--blablacar-gray-300);
+  background: var(--white);
+  border-radius: var(--radius-full);
+  color: var(--blablacar-gray-700);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-nav button:hover {
+  border-color: var(--blablacar-blue);
+  color: var(--blablacar-blue);
+  transform: translateY(-2px);
+}
+
+.calendar-nav span {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--blablacar-dark);
+  min-width: 180px;
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+}
+
+.calendar-day {
+  text-align: center;
+  padding: 12px;
+  font-weight: 600;
+  color: var(--blablacar-gray-700);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.calendar-date {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  color: var(--blablacar-gray-800);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+}
+
+.calendar-date:hover:not(.empty):not(.today) {
+  background: var(--blablacar-gray-100);
+  color: var(--blablacar-blue);
+}
+
+.calendar-date.empty {
+  cursor: default;
+}
+
+.calendar-date.today {
+  background: var(--blablacar-blue);
+  color: var(--white);
+  box-shadow: var(--shadow-blue);
+}
+
+.calendar-date.has-booking {
+  background: var(--blablacar-green-light);
+  color: var(--blablacar-green);
+  border: 2px solid var(--blablacar-green);
+}
+
+.calendar-date.has-booking::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  background: var(--blablacar-green);
+  border-radius: 50%;
+}
+
+/* Tableau des réservations (vue alternative) */
+.bookings-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 40px;
+}
+
+.bookings-table th {
+  background: var(--blablacar-gray-50);
+  color: var(--blablacar-gray-700);
+  font-weight: 600;
+  text-align: left;
+  padding: 20px;
+  border-bottom: 2px solid var(--blablacar-gray-200);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.bookings-table td {
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--blablacar-gray-200);
+  color: var(--blablacar-gray-700);
+  vertical-align: middle;
+  transition: background var(--transition-fast);
+}
+
+.bookings-table tr:hover td {
+  background: var(--blablacar-gray-50);
+}
+
+.bookings-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Pagination */
+.booking-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 60px;
+}
+
+.pagination-btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--blablacar-gray-300);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  color: var(--blablacar-gray-700);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.pagination-btn:hover:not(:disabled) {
+  border-color: var(--blablacar-blue);
+  color: var(--blablacar-blue);
+  transform: translateY(-2px);
+}
+
+.pagination-btn.active {
+  background: var(--blablacar-blue);
+  color: var(--white);
+  border-color: var(--blablacar-blue);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-dots {
+  padding: 0 12px;
+  color: var(--blablacar-gray-500);
+  font-weight: 600;
+}
+
+/* Téléchargement des réservations */
+.download-section {
+  background: var(--white);
+  border-radius: var(--radius-2xl);
+  padding: 40px;
+  margin-top: 60px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--blablacar-gray-200);
+  animation: fadeInUp 0.8s ease-out 1s both;
+}
+
+.download-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.download-header h3 {
+  font-size: 1.8rem;
+  color: var(--blablacar-dark);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.download-header h3 i {
+  color: var(--blablacar-blue);
+  font-size: 1.5rem;
+}
+
+.download-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.download-option {
+  background: var(--blablacar-gray-50);
+  border-radius: var(--radius-xl);
+  padding: 32px 24px;
+  text-align: center;
+  border: 2px solid transparent;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+
+.download-option:hover {
+  border-color: var(--blablacar-blue);
+  background: var(--white);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.download-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, 
+    var(--blablacar-blue), 
+    var(--blablacar-green));
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: var(--white);
+  font-size: 1.8rem;
+}
+
+.download-option h4 {
+  font-size: 1.2rem;
+  color: var(--blablacar-dark);
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.download-option p {
+  color: var(--blablacar-gray-600);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .booking-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .booking-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .booking-meta {
+    grid-template-columns: repeat(2, 1fr);
+    border: none;
+    padding: 0;
+    border-top: 1px solid var(--blablacar-gray-200);
+    border-bottom: 1px solid var(--blablacar-gray-200);
+    padding: 24px 0;
+  }
+  
+  .download-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .booking-container {
+    padding: 40px 0;
+  }
+  
+  .booking-header h1 {
+    font-size: 2.5rem;
+  }
+  
+  .user-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  
+  .user-stats {
+    width: 100%;
+    justify-content: space-around;
+  }
+  
+  .booking-filters {
+    overflow-x: auto;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .filter-btn {
+    flex-shrink: 0;
+  }
+  
+  .booking-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .bookings-list {
+    padding: 32px 24px;
+  }
+  
+  .bookings-header {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  
+  .booking-card {
+    padding: 32px 24px;
+  }
+  
+  .booking-meta {
+    grid-template-columns: 1fr;
+  }
+  
+  .booking-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .calendar-header {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .download-options {
+    grid-template-columns: 1fr;
+  }
+  
+  .bookings-table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-header h1 {
+    font-size: 2rem;
+  }
+  
+  .user-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+  
+  .user-details h3 {
+    font-size: 1.3rem;
+  }
+  
+  .stat-value {
+    font-size: 2rem;
+  }
+  
+  .bookings-header h2 {
+    font-size: 1.6rem;
+  }
+  
+  .route-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  
+  .route-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+  
+  .action-btn {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Squelettes de chargement */
+.skeleton-booking {
+  background: var(--white);
+  border-radius: var(--radius-2xl);
+  padding: 40px;
+  margin-bottom: 24px;
+  border: 1px solid var(--blablacar-gray-200);
+  box-shadow: var(--shadow-lg);
+}
+
+.skeleton-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.skeleton-badge {
+  width: 100px;
+  height: 30px;
+  background: var(--blablacar-gray-200);
+  border-radius: var(--radius-full);
+}
+
+.skeleton-content {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 40px;
+  align-items: center;
+}
+
+.skeleton-route {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 300px;
+}
+
+.skeleton-icon {
+  width: 70px;
+  height: 70px;
+  background: var(--blablacar-gray-200);
+  border-radius: 50%;
+}
+
+.skeleton-details {
+  flex: 1;
+}
+
+.skeleton-text {
+  height: 20px;
+  background: var(--blablacar-gray-200);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+
+.skeleton-text.short {
+  width: 70%;
+}
+
+.skeleton-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 0 40px;
+  border-left: 1px solid var(--blablacar-gray-200);
+  border-right: 1px solid var(--blablacar-gray-200);
+}
+
+.skeleton-meta-item {
+  text-align: center;
+}
+
+.skeleton-label {
+  height: 16px;
+  width: 60px;
+  background: var(--blablacar-gray-200);
+  border-radius: var(--radius-sm);
+  margin: 0 auto 8px;
+}
+
+.skeleton-value {
+  height: 28px;
+  width: 80px;
+  background: var(--blablacar-gray-200);
+  border-radius: var(--radius-sm);
+  margin: 0 auto;
+}
+
+.skeleton-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 180px;
+}
+
+.skeleton-btn {
+  height: 48px;
+  background: var(--blablacar-gray-200);
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 1200px) {
+  .skeleton-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .skeleton-meta {
+    grid-template-columns: repeat(2, 1fr);
+    border: none;
+    padding: 24px 0;
+    border-top: 1px solid var(--blablacar-gray-200);
+    border-bottom: 1px solid var(--blablacar-gray-200);
+  }
+  
+  .skeleton-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* Impression */
+@media print {
+  .booking-filters,
+  .booking-stats,
+  .booking-actions,
+  .booking-calendar,
+  .download-section,
+  .booking-pagination {
+    display: none !important;
+  }
+  
+  .booking-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+  
+  .booking-container {
+    background: white;
+    padding: 20px 0;
+  }
+}

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Presse - Covoiturage Maroc</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: var(--blablacar-gray-50);
+    }
+    
+    .info-hero {
+      background: linear-gradient(135deg, var(--blablacar-blue), var(--blablacar-green));
+      color: var(--white);
+      padding: 80px 0;
+      text-align: center;
+    }
+    
+    .info-hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--white);
+    }
+    
+    .info-hero p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+    }
+    
+    .content-wrapper {
+      background: var(--white);
+      border-radius: var(--radius-2xl);
+      padding: 60px;
+      margin: 60px auto;
+      box-shadow: var(--shadow-lg);
+      max-width: 1200px;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+    
+    .feature-box {
+      background: var(--blablacar-gray-50);
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      text-align: center;
+      transition: all var(--transition-normal);
+      border: 2px solid transparent;
+    }
+    
+    .feature-box:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--blablacar-blue);
+    }
+    
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--blablacar-blue), var(--blablacar-green));
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 2.5rem;
+      color: var(--white);
+    }
+    
+    .feature-heading {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--blablacar-dark);
+      margin-bottom: 16px;
+    }
+    
+    .feature-text {
+      color: var(--blablacar-gray-600);
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+    
+    .contact-box {
+      background: linear-gradient(135deg, var(--blablacar-blue-light), var(--blablacar-gray-50));
+      border-radius: var(--radius-xl);
+      padding: 40px;
+      margin-top: 40px;
+      border-left: 4px solid var(--blablacar-blue);
+    }
+    
+    .contact-box h3 {
+      font-size: 1.8rem;
+      color: var(--blablacar-blue);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--blablacar-gray-700);
+      font-size: 1.1rem;
+    }
+    
+    .contact-item i {
+      color: var(--blablacar-blue);
+      width: 24px;
+    }
+    
+    .news-section {
+      margin-top: 60px;
+    }
+    
+    .news-section h3 {
+      font-size: 2rem;
+      color: var(--blablacar-dark);
+      margin-bottom: 32px;
+    }
+    
+    .news-item {
+      background: var(--blablacar-gray-50);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--blablacar-green);
+      transition: all var(--transition-normal);
+    }
+    
+    .news-item:hover {
+      transform: translateX(8px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .news-item strong {
+      color: var(--blablacar-blue);
+      font-size: 1.1rem;
+    }
+    
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: var(--blablacar-blue);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      transition: all var(--transition-normal);
+      margin-top: 40px;
+    }
+    
+    .back-button:hover {
+      background: var(--blablacar-blue-dark);
+      transform: translateX(-4px);
+    }
+    
+    @media (max-width: 768px) {
+      .content-wrapper {
+        padding: 32px 24px;
+        margin: 32px 16px;
+      }
+      
+      .info-hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="blablacar-header" id="mainHeader">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <i class="fas fa-car"></i>
+          </div>
+          <span class="logo-text">Covoiturage<span class="logo-highlight">Maroc</span></span>
+        </a>
+        <nav class="main-nav">
+          <a href="index.html" class="nav-link">
+            <i class="fas fa-home"></i>
+            <span>Accueil</span>
+          </a>
+          <a href="search.html" class="nav-link">
+            <i class="fas fa-search"></i>
+            <span>Rechercher</span>
+          </a>
+          <a href="press.html" class="nav-link">
+            <i class="fas fa-newspaper"></i>
+            <span>Presse</span>
+          </a>
+          <a href="contact.html" class="nav-link">
+            <i class="fas fa-envelope"></i>
+            <span>Contact</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="info-hero">
+    <div class="container">
+      <h1>Espace Presse</h1>
+      <p>Informations et ressources pour les journalistes et médias</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="content-wrapper">
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-newspaper"></i>
+          </div>
+          <h3 class="feature-heading">Communiqués</h3>
+          <p class="feature-text">Téléchargez nos derniers communiqués de presse et dossiers de presse</p>
+        </div>
+        
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-images"></i>
+          </div>
+          <h3 class="feature-heading">Médias</h3>
+          <p class="feature-text">Logos, photos, vidéos et éléments graphiques pour vos articles</p>
+        </div>
+        
+        <div class="feature-box">
+          <div class="feature-icon">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <h3 class="feature-heading">Chiffres clés</h3>
+          <p class="feature-text">Statistiques et données actualisées sur notre activité au Maroc</p>
+        </div>
+      </div>
+      
+      <div class="contact-box">
+        <h3><i class="fas fa-envelope"></i> Contact presse</h3>
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-user"></i>
+            <span><strong>Équipe Presse - Covoiturage Maroc</strong></span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:yassinehyn52202@gmail.com" style="color: var(--blablacar-blue); text-decoration: none;">yassinehyn52202@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <i class="fab fa-whatsapp"></i>
+            <a href="https://wa.me/212669695431" target="_blank" style="color: var(--blablacar-blue); text-decoration: none;">+212 669 695 431</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-clock"></i>
+            <span>Disponible du lundi au vendredi, 9h-18h</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="news-section">
+        <h3><i class="fas fa-bullhorn"></i> Dernières actualités</h3>
+        <div class="news-item">
+          <strong>Janvier 2024</strong> - Lancement de notre nouvelle plateforme de covoiturage au Maroc
+        </div>
+        <div class="news-item">
+          <strong>Décembre 2023</strong> - Record de 10 000 trajets mensuels sur notre plateforme
+        </div>
+        <div class="news-item">
+          <strong>Novembre 2023</strong> - Partenariat avec les principales villes marocaines pour promouvoir le covoiturage
+        </div>
+        <div class="news-item">
+          <strong>Octobre 2023</strong> - Lancement du programme écologique "Voyagez Vert"
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 60px;">
+        <a href="index.html" class="back-button">
+          <i class="fas fa-arrow-left"></i>
+          Retour à l'accueil
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="blablacar-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-car"></i>
+            <span>Covoiturage<span>Maroc</span></span>
+          </div>
+          <p class="footer-description">
+            Leader du covoiturage au Maroc, nous connectons des milliers de voyageurs chaque jour.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:yassinehyn52202@gmail.com"><i class="fas fa-envelope"></i> yassinehyn52202@gmail.com</a></li>
+            <li><a href="https://wa.me/212669695431" target="_blank"><i class="fab fa-whatsapp"></i> +212 669 695 431</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Covoiturage Maroc. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/navigation.js"></script>
+</body>
+</html>
